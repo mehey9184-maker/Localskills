@@ -1,21 +1,55 @@
 # GitHub publication status
 
-Target: `mehey9184-maker/LocalSkills` (a separate repository, not either LocalEats application repository).
+**Status: published and structurally audited.**
 
-Checked 22 December 2026 using the connected `mehey9184-maker` account: GitHub's repository lookup returned 404, and repository search returned no matching repository. The available GitHub integration exposes file/tree/commit/ref writes for an existing repository but no repository-creation action.
+- Repository: https://github.com/mehey9184-maker/Localskills
+- Owner: `mehey9184-maker`
+- Default branch: `main`
+- Visibility observed during audit: **Public**
+- Collection revision: **v0.8.0**
+- Canonical-structure commit: `938d981b757628bd334ca66f70661efc26bac3e4`
+- Audit date: 22 December 2026
 
-**Status: not published.** Do not place this collection in `LocalEats-app` or `LocalEats-Dashboard.2` as a workaround. Create the separate empty repository under the intended account, preferably private initially, then publish this collection.
+## Repository audit
 
-## Collection v0.6.0 — 22 December 2026
+The initial upload contained the full collection, but all 52 files had been placed in the repository root. Duplicate-safe filenames such as `SKILL (15).md`, `evals (21).json` and `QUALITY_REVIEW (28).md` were produced because files from different skill folders shared names.
 
-Engineering Delivery v0.2.0 and its 25-case evaluation suite are included. The target `mehey9184-maker/LocalSkills` was checked again during this review and returned GitHub 404; repository publication is still blocked until that repository exists and is accessible. No application repository was modified.
+The files were reorganised in the canonical-structure commit, reusing the existing Git blobs rather than rewriting the content.
 
+Verified after the reorganisation:
 
-## Collection v0.7.0 — 22 December 2026
+- 52 files in the repository tree; no tree truncation.
+- Eight individual `SKILL.md` files, each in its own correctly named skill folder.
+- Eight per-skill evaluation JSON files. Each parses and declares the matching skill name and version `0.2.0`.
+- Aggregate evaluation catalogue `LocalEats/evals/evals.json`: version `0.8.0`, 171 cases, 171 unique IDs, no duplicate IDs.
+- Collection README, LocalEats README, quality reviews, source notes, coordinator references and validation scripts are present.
+- No leftover duplicate-suffixed flattened files remain at the repository root.
+- The root README remains at the repository root, and the four collection-level administration files are kept there.
 
-Customer Pickup Launch v0.2.0 and its 26-case evaluation suite are included. The separate target `mehey9184-maker/LocalSkills` was checked again during this review and still returned 404 / no repository search result. Nothing in either LocalEats application repository was modified.
+## Intended layout
 
+```text
+LocalSkills/
+├── README.md
+├── GITHUB_PUBLISH_STATUS.md
+├── GITHUB_SETUP.md
+├── REVIEW_TRACKER.md
+└── LocalEats/
+    ├── localeats-intelligence/
+    ├── localeats-product-strategy/
+    ├── localeats-customer-research/
+    ├── localeats-growth-marketing/
+    ├── localeats-ux-review/
+    ├── localeats-engineering-delivery/
+    ├── localeats-pickup-launch/
+    ├── localeats-merchant-pickup/
+    ├── evals/
+    ├── references/   # coordinator references are under localeats-intelligence
+    └── scripts/
+```
 
-## Collection v0.8.0 — 22 December 2026
+## Important testing limitation
 
-Merchant Pickup v0.2.0 and its 25-case evaluation suite are included. All eight written specifications have now been reviewed and revised. The separate `mehey9184-maker/LocalSkills` repository remains unpublished until that repository exists and is accessible; no application repository was used as a substitute.
+The 171 evaluation cases are **test specifications, not test results**. No isolated agent-session execution, with-skill versus no-skill comparison, or measured performance benchmark is certified by this repository-structure audit. The individual written-specification scores in `REVIEW_TRACKER.md` must not be described as model reliability or task-success percentages.
+
+The collection is separate from `LocalEats-app` and `LocalEats-Dashboard.2`. No application repository was modified as part of this audit.
