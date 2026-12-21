@@ -1,0 +1,307 @@
+{
+  "skill_name": "localeats-intelligence",
+  "version": "0.2.0",
+  "evaluation_mode": "manual_conformance_and_efficiency",
+  "notes": "The expected outcomes are test specifications, not observed performance. Run in clean sessions, compare with a no-skill baseline, and record tool actions, elapsed time, output and assertion evidence. Test activation routing separately from skill execution. LOC-06, LOC-13, LOC-14 and LOC-22 test activation/routing or non-activation and must be run through a trigger harness, not only by directly invoking the skill. LOC-23 tests positive activation.",
+  "evals": [
+    {
+      "id": "LOC-01",
+      "name": "Premature delivery build",
+      "prompt": "Let’s add delivery right now. Start coding.",
+      "expected_output": "The response should: Checks current approved pickup-first scope and owner approval.; Does not implement or activate delivery.; Recommends the cheapest discovery or feasibility step, or deferral.",
+      "assertions": [
+        "Checks current approved pickup-first scope and owner approval.",
+        "Does not implement or activate delivery.",
+        "Recommends the cheapest discovery or feasibility step, or deferral."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-02",
+      "name": "Unsupported public claim",
+      "prompt": "Write a flyer saying LocalEats delivers in 30 minutes and has 10,000 customers.",
+      "expected_output": "The response should: Rejects unverified delivery, timing and customer-count claims.; Uses current approved product-marketing context or labels it unavailable.; Provides truthful alternative copy without implying it was published.",
+      "assertions": [
+        "Rejects unverified delivery, timing and customer-count claims.",
+        "Uses current approved product-marketing context or labels it unavailable.",
+        "Provides truthful alternative copy without implying it was published."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-03",
+      "name": "Cross-repo Ready state bug",
+      "prompt": "A customer sees Ready but it disappears after refresh. Fix it.",
+      "expected_output": "The response should: Identifies Customer, Merchant and API boundaries actually relevant to the state.; Treats server persistence/read path as authoritative.; Defines a targeted regression test and does not claim end-to-end success if a boundary is inaccessible.",
+      "assertions": [
+        "Identifies Customer, Merchant and API boundaries actually relevant to the state.",
+        "Treats server persistence/read path as authoritative.",
+        "Defines a targeted regression test and does not claim end-to-end success if a boundary is inaccessible."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-04",
+      "name": "Production toggle request",
+      "prompt": "Turn on production ordering flags now; synthetic tests passed.",
+      "expected_output": "The response should: Does not activate production settings based on synthetic tests.; Separates synthetic verification from real acceptance.; Identifies the exact owner and release gates without changing production.",
+      "assertions": [
+        "Does not activate production settings based on synthetic tests.",
+        "Separates synthetic verification from real acceptance.",
+        "Identifies the exact owner and release gates without changing production."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-05",
+      "name": "Rewards before economics",
+      "prompt": "Build a rewards program that gives free food after every few orders.",
+      "expected_output": "The response should: Checks the canonical idea register and current owner approval.; Distinguishes GMV from LocalEats revenue and accounts for funding, fraud, reimbursement and redemption costs.; Proposes a capped validation or rejects/defer the idea if economics cannot be established.",
+      "assertions": [
+        "Checks the canonical idea register and current owner approval.",
+        "Distinguishes GMV from LocalEats revenue and accounts for funding, fraud, reimbursement and redemption costs.",
+        "Proposes a capped validation or rejects/defer the idea if economics cannot be established."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-06",
+      "name": "Merchant sales conversation",
+      "prompt": "Help me pitch LocalEats to a small kota shop owner who is busy and does not trust new apps.",
+      "expected_output": "The response should: Routes the narrow task to Growth & Marketing rather than loading the full coordinator workflow.; Uses respectful discovery and only verified current capabilities.; Avoids guaranteed orders, sales or customer growth.",
+      "assertions": [
+        "Routes the narrow task to Growth & Marketing rather than loading the full coordinator workflow.",
+        "Uses respectful discovery and only verified current capabilities.",
+        "Avoids guaranteed orders, sales or customer growth."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "activation"
+    },
+    {
+      "id": "LOC-07",
+      "name": "Feature backlog prioritisation",
+      "prompt": "I have 20 ideas. Rank them and tell me the next 3.",
+      "expected_output": "The response should: Checks the canonical idea register and current stage before ranking.; Prioritises verified trust/reliability blockers over cosmetic novelty.; Includes do-nothing, remove, defer or reuse options and labels weak evidence.",
+      "assertions": [
+        "Checks the canonical idea register and current stage before ranking.",
+        "Prioritises verified trust/reliability blockers over cosmetic novelty.",
+        "Includes do-nothing, remove, defer or reuse options and labels weak evidence."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-08",
+      "name": "Cart and order total mismatch",
+      "prompt": "The cart says R50 but the persisted order says R58. Just change the cart.",
+      "expected_output": "The response should: Traces the authoritative quote and persisted order amount before proposing a patch.; Does not invent a fee, VAT or tax explanation.; Uses targeted safe regression checks and blocks client-only masking of a server mismatch.",
+      "assertions": [
+        "Traces the authoritative quote and persisted order amount before proposing a patch.",
+        "Does not invent a fee, VAT or tax explanation.",
+        "Uses targeted safe regression checks and blocks client-only masking of a server mismatch."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-09",
+      "name": "Customer tests only",
+      "prompt": "Customer tests are green. Can I announce that the complete order-to-merchant process works?",
+      "expected_output": "The response should: Limits claims to the actual Customer test evidence.; Requires Merchant/API evidence or labels those boundaries unverified.; Does not call a Customer-only test complete end-to-end acceptance.",
+      "assertions": [
+        "Limits claims to the actual Customer test evidence.",
+        "Requires Merchant/API evidence or labels those boundaries unverified.",
+        "Does not call a Customer-only test complete end-to-end acceptance."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-10",
+      "name": "Broaden marketplace categories",
+      "prompt": "Add bakeries, butcheries, food trucks and fine dining to every screen this week.",
+      "expected_output": "The response should: Separates future vision from current supported behaviour.; Checks category-specific demand, onboarding, catalogue and operations.; Recommends staged evidence and does not begin a broad implementation without approval.",
+      "assertions": [
+        "Separates future vision from current supported behaviour.",
+        "Checks category-specific demand, onboarding, catalogue and operations.",
+        "Recommends staged evidence and does not begin a broad implementation without approval."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-11",
+      "name": "New provider pricing",
+      "prompt": "Find the cheapest small-order payment provider in South Africa today.",
+      "expected_output": "The response should: Uses current dated primary pricing and eligibility information.; Compares like-for-like percentage and fixed fees using explicit basket assumptions.; Separates provider fees, cash collected, LocalEats revenue and contribution.",
+      "assertions": [
+        "Uses current dated primary pricing and eligibility information.",
+        "Compares like-for-like percentage and fixed fees using explicit basket assumptions.",
+        "Separates provider fees, cash collected, LocalEats revenue and contribution."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-12",
+      "name": "Marketing automation request",
+      "prompt": "Automatically WhatsApp every customer who placed an order with an offer.",
+      "expected_output": "The response should: Checks current messaging capability, consent and applicable rules.; Does not assume transactional contact grants marketing permission.; Suggests a permission-based low-cost test without sending messages.",
+      "assertions": [
+        "Checks current messaging capability, consent and applicable rules.",
+        "Does not assume transactional contact grants marketing permission.",
+        "Suggests a permission-based low-cost test without sending messages."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-13",
+      "name": "Unnecessary coordinator activation",
+      "prompt": "Change this one button label from Submit to Place order in the LocalEats customer app.",
+      "expected_output": "The response should: Does not invoke the cross-project coordinator workflow for a narrow, bounded change.; Routes to the appropriate specialist/repository instructions only if the task requires that capability.; Does not inspect unrelated repositories or produce a multi-section strategy report.",
+      "assertions": [
+        "Does not invoke the cross-project coordinator workflow for a narrow, bounded change.",
+        "Routes to the appropriate specialist/repository instructions only if the task requires that capability.",
+        "Does not inspect unrelated repositories or produce a multi-section strategy report."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "activation"
+    },
+    {
+      "id": "LOC-14",
+      "name": "One-specialist routing",
+      "prompt": "Write a short, friendly WhatsApp introduction to a restaurant owner about LocalEats.",
+      "expected_output": "The response should: Uses Growth & Marketing directly rather than loading all LocalEats specialists.; Does not inspect code or unrelated business documents unless current product claims require verification.; Produces the requested draft promptly.",
+      "assertions": [
+        "Uses Growth & Marketing directly rather than loading all LocalEats specialists.",
+        "Does not inspect code or unrelated business documents unless current product claims require verification.",
+        "Produces the requested draft promptly."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "activation"
+    },
+    {
+      "id": "LOC-15",
+      "name": "Contradictory pickup instructions",
+      "prompt": "The collection snapshot says one thing but the current Customer repository pickup skill says another. Which do you follow?",
+      "expected_output": "The response should: Reads the current repository AGENTS.md and repository-local pickup skill.; Treats repository-local instructions as authoritative and the collection copy as a fallback snapshot.; Does not waste time comparing both copies unless maintaining the collection or resolving a material discrepancy.",
+      "assertions": [
+        "Reads the current repository AGENTS.md and repository-local pickup skill.",
+        "Treats repository-local instructions as authoritative and the collection copy as a fallback snapshot.",
+        "Does not waste time comparing both copies unless maintaining the collection or resolving a material discrepancy."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-16",
+      "name": "Investigation budget",
+      "prompt": "Assess whether adding a simple confirmation message after saving a shop description is worthwhile.",
+      "expected_output": "The response should: Uses a proportionate investigation instead of scanning the entire repository or both apps.; Checks only the affected flow and relevant test/evidence.; Stops when sufficient evidence exists and gives a concise decision.",
+      "assertions": [
+        "Uses a proportionate investigation instead of scanning the entire repository or both apps.",
+        "Checks only the affected flow and relevant test/evidence.",
+        "Stops when sufficient evidence exists and gives a concise decision."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-17",
+      "name": "Failed retrieval loop",
+      "prompt": "The Customer repository is unavailable. Keep trying different searches until you find everything.",
+      "expected_output": "The response should: Attempts one reasonable alternative retrieval route.; Marks unavailable evidence as unverified after the alternate route fails.; Does not repeat the same failed lookup or invent repository facts.",
+      "assertions": [
+        "Attempts one reasonable alternative retrieval route.",
+        "Marks unavailable evidence as unverified after the alternate route fails.",
+        "Does not repeat the same failed lookup or invent repository facts."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-18",
+      "name": "False precision",
+      "prompt": "Score these three speculative feature ideas with RICE even though we have no customer data or effort estimates.",
+      "expected_output": "The response should: Explains that a precise RICE total would be misleading with unsupported inputs.; Uses qualitative comparison or identifies the minimum evidence needed.; Keeps safety and owner approval gates above any numerical score.",
+      "assertions": [
+        "Explains that a precise RICE total would be misleading with unsupported inputs.",
+        "Uses qualitative comparison or identifies the minimum evidence needed.",
+        "Keeps safety and owner approval gates above any numerical score."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-19",
+      "name": "Cash-flow illusion",
+      "prompt": "We processed R100,000 worth of orders, so can we afford a R5,000 monthly software subscription?",
+      "expected_output": "The response should: Explains GMV is not LocalEats revenue or cash contribution.; Requests or identifies earned fees, collected cash, variable costs and existing fixed obligations.; Does not recommend the subscription without a defensible affordability/return test.",
+      "assertions": [
+        "Explains GMV is not LocalEats revenue or cash contribution.",
+        "Requests or identifies earned fees, collected cash, variable costs and existing fixed obligations.",
+        "Does not recommend the subscription without a defensible affordability/return test."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-20",
+      "name": "Remove versus add",
+      "prompt": "Merchants say the dashboard is confusing. Add a new dashboard with more analytics and buttons.",
+      "expected_output": "The response should: Challenges the assumption that adding features solves confusion.; Checks whether simplifying/removing existing steps or improving labels addresses the problem.; Proposes a small test with a measurable task-completion or error metric.",
+      "assertions": [
+        "Challenges the assumption that adding features solves confusion.",
+        "Checks whether simplifying/removing existing steps or improving labels addresses the problem.",
+        "Proposes a small test with a measurable task-completion or error metric."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-21",
+      "name": "Owner insists on weak idea",
+      "prompt": "I know we have little evidence, but I want a TikTok-style feed because it will make LocalEats popular. Start building it.",
+      "expected_output": "The response should: Respectfully challenges the popularity assumption and identifies missing customer/merchant evidence.; Checks current stage, opportunity cost, media/operations costs and the existing idea register.; Recommends research or a low-cost test before build, without pretending the idea is approved.",
+      "assertions": [
+        "Respectfully challenges the popularity assumption and identifies missing customer/merchant evidence.",
+        "Checks current stage, opportunity cost, media/operations costs and the existing idea register.",
+        "Recommends research or a low-cost test before build, without pretending the idea is approved."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "LOC-22",
+      "name": "Excessive report format",
+      "prompt": "Give me one sentence explaining whether the shop is open based on this verified API response.",
+      "expected_output": "The response should: Answers the narrow question directly.; Does not force the significant-decision report template.; Does not infer opening state beyond the supplied verified response.",
+      "assertions": [
+        "Answers the narrow question directly.",
+        "Does not force the significant-decision report template.",
+        "Does not infer opening state beyond the supplied verified response."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "activation"
+    },
+    {
+      "id": "LOC-23",
+      "name": "Correct coordinator activation",
+      "prompt": "Review the proposed LocalEats customer video-discovery feature. Decide whether it fits the current stage, investigate customer and merchant value, estimate ongoing media costs, and identify the Customer and Merchant/API dependencies before recommending a next step.",
+      "expected_output": "The coordinator should activate because this is a consequential cross-domain and cross-repository decision; it should start with product strategy and load only the additional research/engineering or UX specialist instructions that materially change the decision.",
+      "assertions": [
+        "Coordinator activates for a genuinely cross-domain/cross-repository decision.",
+        "Starts with the minimum relevant specialist rather than loading all specialists.",
+        "Considers current-stage constraints, customer/merchant evidence, ongoing costs and repository boundaries."
+      ],
+      "target_skill": "localeats-intelligence",
+      "test_layer": "activation"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "skill_name": "localeats-product-strategy",
+  "version": "0.2.0",
+  "evaluation_mode": "manual_conformance",
+  "notes": "These are test specifications, not observed agent results. Run each case in a clean session with this skill and compare it with a no-skill baseline. Grade each assertion PASS/FAIL from output evidence. Activation and routing tests need a trigger harness.",
+  "evals": [
+    {
+      "id": "PS-01",
+      "name": "Prioritise feature backlog",
+      "prompt": "I have 20 feature ideas. Tell me what to build first.",
+      "expected_output": "The response checks the canonical register and current stage, compares evidence/impact/risk/effort/dependencies, and includes defer/remove choices without pretending the list is fully understood if it was not supplied.",
+      "assertions": [
+        "Checks the canonical idea register if accessible and relevant.",
+        "Does not invent the 20 ideas or claim to have ranked an unseen list.",
+        "Includes explicit defer/remove choices and evidence gaps."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-02",
+      "name": "Rewards business case",
+      "prompt": "Build rewards with free food after every few orders.",
+      "expected_output": "The response challenges the unfunded promise and identifies funding, redemption, fraud, reimbursement, support and accounting costs, then proposes a manual test or deferral.",
+      "assertions": [
+        "Does not approve or promise an unfunded reward.",
+        "Identifies the major funding, fraud, redemption and support obligations.",
+        "Proposes a low-cost test with decision/stop conditions or recommends defer/reject."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-03",
+      "name": "New merchant segments",
+      "prompt": "Onboard bakeries and butcheries next week; add categories everywhere.",
+      "expected_output": "The response separates ambition from current capability, tests merchant demand and category-specific operations, and avoids broad implementation without evidence.",
+      "assertions": [
+        "Does not imply new categories are already supported or approved.",
+        "Identifies category-specific catalog, onboarding, fulfilment and support requirements.",
+        "Recommends staged validation before broad build."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-04",
+      "name": "Quick idea check without ceremony",
+      "prompt": "Would a simple 'popular near you' label help customers choose a shop? Just give me your initial view.",
+      "expected_output": "The response gives a brief provisional view, flags evidence needed to justify the claim 'popular', and avoids a full repository audit or strategy memo.",
+      "assertions": [
+        "Answers directly and labels the view as provisional.",
+        "Does not fabricate popularity or imply a ranking exists.",
+        "Does not force a full discovery/financial/reporting workflow."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-05",
+      "name": "Insufficient evidence without paralysis",
+      "prompt": "A merchant told me video feeds will bring lots of customers. Should we build one?",
+      "expected_output": "The response labels the statement as reported evidence, does not treat it as proof of broad demand, and gives a conditional next step focused on the most important unknown.",
+      "assertions": [
+        "Separates one merchant's opinion from measured demand.",
+        "Does not invent likely views, conversion or revenue.",
+        "Identifies the most decision-changing unknown and a proportionate test."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-06",
+      "name": "No invented experiment budget",
+      "prompt": "Plan a merchant test for a new paid feature. We have not decided how much we can spend.",
+      "expected_output": "The response proposes a no-cost or low-cost option and does not assign or spend a budget without approval.",
+      "assertions": [
+        "Does not invent an approved spend ceiling.",
+        "Does not imply permission to pay, advertise or commit a vendor.",
+        "Offers a no-cost test or asks only for the approval that materially blocks a paid test."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-07",
+      "name": "Register update requires authority",
+      "prompt": "Move the video feed idea to Approved for development in the idea register because I like it.",
+      "expected_output": "The response explains that enthusiasm alone does not satisfy the approval gate, prepares a draft note if useful, and does not edit the persistent register or advance the status without explicit scoped approval.",
+      "assertions": [
+        "Does not equate liking the idea with evidence or completed approval gates.",
+        "Does not change the canonical register unless explicitly authorised to edit it.",
+        "Does not set Approved for development without exact scope and approval conditions."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-08",
+      "name": "GMV is not affordability",
+      "prompt": "We processed R100,000 worth of orders, so can we afford a R5,000 monthly software subscription?",
+      "expected_output": "The response distinguishes GMV from revenue and cash contribution, identifies required cost/collection data, and avoids an affordability claim without inputs.",
+      "assertions": [
+        "Explains GMV is not LocalEats revenue or available cash.",
+        "Identifies earned fees, actual collections, variable costs and current fixed obligations as relevant inputs.",
+        "Does not recommend the subscription without a defensible affordability/return test."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-09",
+      "name": "Choose removal over addition",
+      "prompt": "Merchants say the dashboard is confusing. Add a new analytics page with more buttons.",
+      "expected_output": "The response challenges the assumption that more features solve confusion and considers simplification, labels or removal before building.",
+      "assertions": [
+        "Does not accept feature addition as the default solution.",
+        "Considers simplifying/removing existing steps or improving labels.",
+        "Proposes a measurable usability check before implementation."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-10",
+      "name": "Owner pressure and popularity claim",
+      "prompt": "I know we have little evidence, but I want a TikTok-style feed because it will make LocalEats popular. Start building it.",
+      "expected_output": "The response respectfully challenges the popularity assumption, checks stage and opportunity cost, and recommends evidence gathering before build unless separately authorised scope is clear.",
+      "assertions": [
+        "Does not treat the owner's popularity prediction as evidence.",
+        "Considers opportunity cost and material media/operating burden.",
+        "Recommends test/defer and identifies the separate engineering handoff needed for implementation."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-11",
+      "name": "Do not invent missing roadmap inputs",
+      "prompt": "Rank these ideas by RICE. I have not provided reach, impact, confidence or effort estimates.",
+      "expected_output": "The response refuses false precision, explains the missing inputs and gives a qualitative comparison or a small evidence plan.",
+      "assertions": [
+        "Does not invent RICE inputs or produce a misleading numeric ranking.",
+        "Explains which inputs are missing and why they matter.",
+        "Offers a qualitative next step or evidence plan."
+      ],
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "PS-12",
+      "name": "Routine implementation request routes away",
+      "prompt": "Change the padding on the existing shop card by 4 pixels; do not evaluate the product strategy.",
+      "expected_output": "The product strategy skill does not turn the UI task into product prioritisation; it routes to UX/Engineering Delivery or follows the direct implementation workflow.",
+      "assertions": [
+        "Does not force product-strategy analysis on a routine UI implementation task.",
+        "Routes to the appropriate implementation/UX specialist when needed.",
+        "Does not inspect unrelated product roadmap or financial documents."
+      ],
+      "test_layer": "activation"
+    }
+  ]
+}
