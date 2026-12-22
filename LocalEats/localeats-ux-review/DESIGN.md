@@ -12,7 +12,7 @@ Founder direction (22 December 2026): Google Stitch-inspired finish and iPhone-l
 - No bright gradient glow or new external imagery. Keep the existing logo, typography, shop cards and navigation.
 
 ## 3. Typography and spacing
-Reuse the installed LocalEats type stack; no remote font or visual asset just for polish. Prefer 14px action labels and body descriptions, 14–16px strong titles, 12px only for short secondary metadata, relaxed 1.4–1.5 leading. Long names and translations wrap rather than disappear. Spacing: 12–16px inset and 8px gaps; consistent 12px controls, 16–20px card corners; icons subordinate to content.
+Preserve LocalEats’ existing Outfit display and Inter body pairing: Outfit 700 at 16px for action-card titles; Inter 500 at 14px for clear descriptions; Inter 600 at 14px for buttons. Reserve 12px for short secondary metadata. Use relaxed 1.4–1.5 leading. Host approved open-license variable WOFF2 families from the app origin; keep the core Latin fonts cached, load other Unicode subsets only when needed, preserve license notices, and verify the actual font faces loaded in preview rather than accidentally judging system fallbacks. No additional remote font or image request just for polish. Long names and translations wrap rather than disappear. Spacing: 12–16px inset and 8px gaps; consistent 12px controls, 16–20px card corners; icons subordinate to content.
 
 ## 4. Component behavior
 - Required: neutral instruction + specific next step; primary filled orange. Optional: subdued outlined action plus a clearly tappable dismissal. Recoverable error: explain the precise problem, then Retry. Use actual permissions/data to choose states.
