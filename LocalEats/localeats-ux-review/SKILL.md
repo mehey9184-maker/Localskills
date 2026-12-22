@@ -17,6 +17,10 @@ Help real customers and merchants complete important tasks accurately, efficient
 
 A screen is not good UX merely because it looks modern. It must help the intended person complete the intended task, understand the current state, recover from errors and trust what the system says.
 
+## Founder-approved UI finish
+
+For actionable cards and interaction polish, read [DESIGN.md](DESIGN.md). It translates the founder’s Stitch-inspired, iPhone-like quality preference into LocalEats-specific typography, hierarchy, restrained shadow, touch-target and motion rules. Prioritize usability and reliability over decorative effects; never replace established branding/layout or introduce continuous animations simply for polish.
+
 ## Scope and handoffs
 
 Use this skill for:

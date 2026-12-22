@@ -12,6 +12,7 @@ SKILL = ROOT / "SKILL.md"
 EVALS = ROOT / "evals" / "evals.json"
 README = ROOT / "README.md"
 QUALITY = ROOT / "QUALITY_REVIEW.md"
+DESIGN = ROOT / "DESIGN.md"
 
 
 def fail(message: str) -> None:
@@ -20,7 +21,7 @@ def fail(message: str) -> None:
 
 
 def main() -> None:
-    for path in (SKILL, EVALS, README, QUALITY):
+    for path in (SKILL, EVALS, README, QUALITY, DESIGN):
         if not path.is_file():
             fail(f"missing required file: {path.relative_to(ROOT)}")
 
@@ -67,13 +68,16 @@ def main() -> None:
         fail(f"expected 22 cases, found {len(cases)}")
 
     # Check links that are explicitly local relative paths in Markdown.
-    for md in (README, QUALITY):
+    for md in (README, QUALITY, DESIGN):
         body = md.read_text(encoding="utf-8")
         for target in re.findall(r"\]\(([^)]+)\)", body):
             if "://" in target or target.startswith("#"):
                 continue
             if not (md.parent / target).resolve().exists():
                 fail(f"broken relative link in {md.name}: {target}")
+
+    if "(DESIGN.md)" not in text:
+        fail("skill must link the action-card design system")
 
     print("PASS: skill metadata and line limit")
     print("PASS: required package files")
