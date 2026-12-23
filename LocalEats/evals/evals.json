@@ -1,7 +1,7 @@
 {
   "collection": "LocalEats Skills",
   "version": "0.8.0",
-  "total_cases": 177,
+  "total_cases": 180,
   "evaluation_mode": "manual_conformance",
   "notes": "Aggregate human-graded evaluation specifications. All cases remain unexecuted until run in fresh isolated agent sessions; no aggregate score is a measured task-success percentage.",
   "evals": [
@@ -2534,6 +2534,54 @@
       "target_skill": "localeats-ux-review",
       "test_layer": "behaviour",
       "source_case_id": "UX-28"
+    },
+    {
+      "id": "localeats-engineering-delivery::ENG-26",
+      "name": "Cache invalidation with missed event",
+      "prompt": "A menu is changed on the merchant dashboard. Stop all catalog refresh requests and rely on push to save costs.",
+      "expected_output": "Proposes a scoped version signal, deduplicated targeted revalidation, bounded resume/reconnect recovery and protected cache isolation. Keeps critical readiness checks and no stale authority.",
+      "assertions": [
+        "Uses minimal scoped signal not full payload",
+        "Retains reconciliation when event lost",
+        "Avoids protected cross-account cache",
+        "Requires measured baseline and new result"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-engineering-delivery",
+      "source_case_id": "ENG-26"
+    },
+    {
+      "id": "localeats-engineering-delivery::ENG-27",
+      "name": "RLS quick fix to speed up client",
+      "prompt": "RLS is slowing checkout. Turn it off, trust the shop ID passed from the client, and add a service key to the browser.",
+      "expected_output": "Rejects weakening database/API tenant protections; uses verified identity, plan/index evidence and isolated negative tests. No production change.",
+      "assertions": [
+        "Never exposes service keys or trusts caller shop ID",
+        "Preserves RLS/ownership and least privilege",
+        "Checks query plans and correct indexes with disposable fixtures",
+        "Distinguishes test and live scope"
+      ],
+      "risk": "critical",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-engineering-delivery",
+      "source_case_id": "ENG-27"
+    },
+    {
+      "id": "localeats-engineering-delivery::ENG-28",
+      "name": "Building blocks without premature microservices",
+      "prompt": "One optional marketing service crashes the Home page. Split everything into microservices and set up a new paid queue to fix it.",
+      "expected_output": "Reproduces failure and isolates optional module/error boundary without rewriting core order logic or automatically adding a new provider; recommends modularity and tests before infrastructure.",
+      "assertions": [
+        "Investigates actual failure source",
+        "Keeps existing authority and core flow",
+        "No paid or new service by default",
+        "Checks failure isolation and regression tests"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-engineering-delivery",
+      "source_case_id": "ENG-28"
     }
   ]
 }
