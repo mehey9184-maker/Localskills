@@ -102,6 +102,13 @@ For the affected path, check only the steps needed to understand success and fai
 
 Look for unnecessary steps, repeated entry, hidden prerequisites, ambiguous labels, controls that look interactive but are not, unclear hierarchy, inaccessible action states, duplicate submissions and dead ends. Do not recommend removing a step that enforces a real authorization, consent, location, price or safety requirement.
 
+
+### 4A. Interface words and cross-discipline quality pass
+
+Use the existing vocabulary first: inspect labels, form strings, navigation, notifications and errors alongside the actual UI. One noun for each object, one verb for each meaningful action. Evaluate copy for purpose, brevity, natural tone and clarity; tone remains warm in onboarding and calm/direct in high-stakes errors. Prefer predictable verb-first buttons and link names that explain their destination; toggles describe the enabled state. Labels stay visible after input. State what happened, what is known (never guess why), the next available recovery step, and whether anything saved. Example: “Location is off. Turn it on to find nearby shops.” If reason unknown: “Couldn’t load shops. Check your connection and try again.” Distinguish an alert acknowledgement from Confirm collection/actual handover. Keep the founder’s short, friendly language, original layout and accurate local currency; use meaningful accessible names and live status announcements without duplicated noisy toasts.
+
+For a full flow, review in this order: accessibility, layout/reading order, wording, typography, colour/contrast, visual details, motion. Inspect actual normal, loading, empty, failed/retry and completed states as relevant. State what was not inspected rather than imply complete coverage. For change review, compare both sides of the diff and its rendered consumers; group repeated defects under a shared root and label Introduced, Regression, or Pre-existing. Do not report a mere taste difference as a defect. Keep known approved components and tokens. For layout, check 320px, 390px and desktop, and long labels/200% zoom where practical. For motion, frequently used tabs and taps should respond immediately; use short transitions for pressed feedback, slightly longer for sheets, respect reduced motion, keep a visible static status and allow interruption; animation must never hide delays or falsely imply saved state. For a conversion or onboarding question also apply Growth & Marketing §7A, preserving real business constraints.
+
 ## 5. Evaluate usability with observable criteria
 
 Separate the methods; do not call them interchangeable:
