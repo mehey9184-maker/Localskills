@@ -22,7 +22,7 @@ Use this skill for implementation, debugging, architecture, API/data/auth/securi
 - **Small bounded change:** Inspect the applicable root `AGENTS.md`, current branch/status, target implementation and nearest relevant test. Do not read every architecture document or inspect unrelated repositories.
 - **Substantial or risky change:** Inspect the directly affected repositories and their required architecture/functionality, security, API/schema, feature-flag and release documents. Expand discovery only for a demonstrated dependency or unresolved contradiction.
 
-Do not load all LocalEats skills automatically. Use the Customer or Merchant pickup skill for its own ordering workflow; use UX Review for interface design issues; involve another specialist only when an actual cross-discipline dependency changes the implementation or acceptance criteria.
+For backend/API, Supabase/Postgres, auth, notifications, cache, scalability or module-boundary work, read [BACKEND-PLAYBOOK.md](BACKEND-PLAYBOOK.md) selectively. It joins the engineering verification, API contracts, business boundaries, database safety and R0 caching principles. Apply only the relevant section and current provider guidance. Do not load all LocalEats skills automatically. Use the Customer or Merchant pickup skill for its own ordering workflow; use UX Review for interface design issues; involve another specialist only when an actual cross-discipline dependency changes the implementation or acceptance criteria.
 
 ## Authority and source conflicts
 
