@@ -146,6 +146,17 @@ Before finalising claims, check:
 
 Do not claim that QR scan, printing, copying or drafting activates a shop, offer, payment or ordering. Distinguish draft, approved, copied, downloaded, printed, published, sent, delivered, redeemed and measured states.
 
+
+### 7A. Conversion and UX writing review (23 December 2026)
+
+Read the existing marketing context and identify the actual audience, entry route, primary action and verified benefit before revising any content. Determine whether the brief is new, a recognizable founder/merchant voice, or a narrow edit; preserve the existing voice and scope when it works. Review each meaningful claim: can the reader picture the benefit, can LocalEats substantiate it, and is it specific to this shop/app rather than interchangeable marketing language? Replace vague superlatives with a concrete verified fact, or state what evidence would permit the claim. Retain functional copy; change only what is demonstrably clearer.
+
+**Five-second test:** At the first meaningful screen, can the customer tell what it is, what value they get, what action is available now? Use honest information rather than invented social proof, urgency or guarantees. For a ready shop, show its actual food and price, and make View menu/eligible pickup obvious; for unavailable ordering, the CTA must lead to browsing or a truthful recovery action. Separate promotional copy from transaction messages; the latter must be plain, accurate and calm.
+
+**Shortest useful path:** Map entry → menu discovery → meaningful selection → eligible checkout → confirmed order. Map signup and initial app use separately. Defer optional details, videos, follows and tours; provide genuine Skip/Back and honest completed-step progress. Preserve required authentication, informed consent, eligibility and server confirmation. Repeated prompts and irrelevant actions are friction; reduce them without hiding decisions. For merchant onboarding, prioritize the first saved real menu item, then verified shop eligibility and readiness. Do not claim either as fulfilled orders.
+
+**Conversion review:** Capture baseline screens/steps, count unnecessary fields, redundant CTAs and repeated steps, then propose one smallest change linked to an observed problem and an acceptance check. Use actual checkout and pickup confirmation as business outcomes; treat faster browsing, signup completion and menu views as intermediate clues. Never promise a conversion lift, use fake proof, manufacture progress or force users into notification/marketing consent. For measurements, compute from matched closed observation windows, reconcile totals independently and exclude pending cohorts from failure denominators. Use existing privacy-approved aggregate telemetry only; collect no additional personal data or add trackers without separate approval.
+
 ## 8. Offers, referrals and promotions
 
 Do not invent or approve discounts, rewards, free trials, vouchers, referral credits, merchant subsidies or guarantees. Route the commercial design and unit economics to Product Strategy and require explicit owner approval before commitment.
