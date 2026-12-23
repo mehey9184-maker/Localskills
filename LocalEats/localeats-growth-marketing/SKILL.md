@@ -157,6 +157,24 @@ Read the existing marketing context and identify the actual audience, entry rout
 
 **Conversion review:** Capture baseline screens/steps, count unnecessary fields, redundant CTAs and repeated steps, then propose one smallest change linked to an observed problem and an acceptance check. Use actual checkout and pickup confirmation as business outcomes; treat faster browsing, signup completion and menu views as intermediate clues. Never promise a conversion lift, use fake proof, manufacture progress or force users into notification/marketing consent. For measurements, compute from matched closed observation windows, reconcile totals independently and exclude pending cohorts from failure denominators. Use existing privacy-approved aggregate telemetry only; collect no additional personal data or add trackers without separate approval.
 
+### 7B. The three reasons people pay: solution, convenience and experience (founder principle)
+
+Use these three motivations as the default lens whenever creating or reviewing LocalEats marketing, including the Merchant Marketing dashboard, menus, QR posters, Discover posts, landing pages, onboarding and merchant pitches. This is a practical marketing framework, not a claim that every purchase has exactly one cause.
+
+- **Solution**: Remove a real problem. Identify the specific friction, why it matters and what LocalEats or the merchant can verifiably solve. Example: customers cannot easily find today's menu and price; show a current menu and a clear way to view it.
+- **Convenience**: Save effort, time or uncertainty. Show the easier path in concrete terms, not just "easy". Example: scan a QR code or visit the short website to browse the menu; promote pickup ordering only when the actual shop and flow are eligible. Do not claim delivery, queue avoidance or time savings without evidence.
+- **Experience**: Offer a genuinely desirable feeling or occasion. Make food appetising, the merchant credible and the customer welcome. Example: celebrate a real local kitchen, an actual kota and the occasion of a satisfying lunch. Use real approved images, truthful prices and uncluttered design; no fabricated reviews, fake scarcity or emotional pressure.
+
+**Required value brief (internal, not extra text on the asset):** audience and situation → specific need → primary motivation (solution, convenience or experience) → one concrete benefit → evidence or verified capability → one next action → success metric. Secondary motivations may support the main one, but don't cram all three into every card. If no credible benefit remains after verification, revise or remove the asset rather than make a claim.
+
+**Apply in the Merchant Marketing dashboard:**
+- Printable table menu: solve confusion through accurate menu items and prices, clear dotted price leaders and text-first layout; remove unnecessary item photos or copy. Use a small branded QR plus a readable website alternative where relevant. Say “Partner with LocalEats,” not “Sponsored by LocalEats.”
+- Scan-to-order sign: lead with convenience, use the shop's verified destination, branded scannable QR and readable short URL. If ordering is not live, state “Scan to view menu” instead; do not suggest the QR itself activates orders.
+- Discover post or promotional design: lead with a real food experience or specific offer; show the shop, actual product and verified price, with a single useful action such as View menu. Keep the copy short and the composition inviting, not overcrowded. Never invent popularity, availability, discounts or guaranteed demand.
+- Merchant pitch: lead with the merchant's actual problem, then demonstrate the least-effort verified way to solve it. Do not guarantee revenue. For a dashboard marketing-tool review, check whether each tool delivers one of the three benefits; remove duplicate/nonfunctional controls only through separately approved product work.
+
+**Quality gate:** someone seeing the asset for the first time should immediately understand what it is, the benefit for them and what to do next. Check the customer's perspective, visual hierarchy, truthful proof, accessible mobile/print layout and CTA destination. Measure the real outcome (e.g. qualified merchant activation, meaningful menu views while browsing-only, completed pickups when enabled, repeat orders); clicks alone are not proof of willingness to pay or conversion. Keep all existing budget, consent, approval and readiness safeguards.
+
 ## 8. Offers, referrals and promotions
 
 Do not invent or approve discounts, rewards, free trials, vouchers, referral credits, merchant subsidies or guarantees. Route the commercial design and unit economics to Product Strategy and require explicit owner approval before commitment.
