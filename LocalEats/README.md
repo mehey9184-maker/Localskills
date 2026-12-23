@@ -8,7 +8,7 @@ Eight independently invocable skills for LocalEats. Collection revision: 0.8.0 (
 | `localeats-product-strategy` | Product/business strategy | Roadmaps, priorities, opportunity evaluation, pricing and business models |
 | `localeats-customer-research` | Research | Interviews, feedback, customer language, demand and competitor evidence |
 | `localeats-growth-marketing` | Growth and sales | Merchant pitches, acquisition, copy, campaigns and retention experiments |
-| `localeats-ux-review` | UX and design | Usability, visual polish, accessibility and responsive journey reviews |
+| `localeats-ux-review` | UX and design | Usability, visual design, food/print/Discover creative, accessibility and responsive journeys |
 | `localeats-engineering-delivery` | Software delivery | Root-cause debugging, architecture, security, tests and release readiness |
 | `localeats-pickup-launch` | Customer pickup specialist | Customer discovery, menu, cart, read-only quote, safe submission, API/merchant handoff and pilot-readiness gates |
 | `localeats-merchant-pickup` | Merchant pickup specialist | Merchant ownership, menu, orders, payment-at-shop, handover and dashboard readiness |

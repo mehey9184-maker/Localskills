@@ -26,3 +26,26 @@ Repository documents include draft and historical material. Re-check current bra
 ## Method limits
 
 The skill distinguishes heuristic inspection, accessibility audit, usability testing and analytics review. WCAG 2.2 criteria are testable, but automated tools cover only part of an assessment. A heuristic review does not prove how representative users behave. Quantitative claims require an appropriate sampling and measurement method.
+
+## Behance portfolio research — 23 December 2026
+
+Six projects inspected visually. These are creative inspiration, not evidence of real conversion, performance or user outcomes. No project artwork was copied.
+
+| Reference (creator) | Observed design lesson | LocalEats adaptation |
+|---|---|---|
+| [SERVIO](https://www.behance.net/gallery/258961675/SERVIO-A-White-Label-Restaurant-Platform) (Yuliia Holovchenko) | Consistent typography across restaurant identities, food-forward imagery, brand-layer options | Stable core UI; merchant branding on print and posts |
+| [Bites – Food Delivery App](https://www.behance.net/gallery/255065037/Bites-Food-Delivery-App) (Abdullah Sobhy) | Orange creative blocks, identifiable categories, clean space and navigation | Core UI quiet; strong single creative focal area |
+| [Menu PROZHARKA](https://www.behance.net/gallery/220975953/Menu-PROZHARKA-menju-PROzharka) (Evgenii Hazikov) | Strong sections, photos, product information and price emphasis | Purposeful menu groups and visible prices, not copied art |
+| [FryDip](https://www.behance.net/gallery/258314115/FryDip-Food-Social-Media-Campaign-Visual-Identity) (md salman khan) | Close food texture, assertive poster hierarchy, repeating visual style | Real dish photos, prominent price, concise caption; no fake claims |
+| [CHILI Café](https://www.behance.net/gallery/256454031/CHILI-Caf-Restaurant-Management-Dashboard) (KARTHIK A) | Distinct nav, categories, item cards, order summary and transaction action | Focus merchant tasks; adapt to pickup scope and small devices |
+| [Aura](https://www.behance.net/gallery/257099599/Aura-AI-Meditation-App-UIUX-Case-Study) (multiple owners) | Calm appearance, visible progress marker and low-distraction guidance | Calm onboarding and progressive feedback in LocalEats colors |
+
+Supporting official guidance: [Apple design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), [Apple motion](https://developer.apple.com/design/human-interface-guidelines/motion), [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Core Web Vitals](https://web.dev/articles/vitals), [Core Web Vitals practical optimization](https://web.dev/articles/top-cwv). User-specified Uber and Duolingo are experience inspirations, not independently audited implementations in this pass.
+
+## Magnific research — 23 December 2026
+
+- [Magnific home](https://www.magnific.com/) — directly inspected public navigation and expanded Creative Suite menu: clear headings group products, media types, ecosystem and tools. The main hero is expressive, while navigation has a simple hierarchy. Adopt grouping/one primary action; do not use autoplay-heavy hero effects for operational screens.
+- [Magnific Designer overview](https://www.magnific.com/designer) — public interface illustration shows layers on left, central preview, contextual right settings with export. Public descriptions distinguish blank/import/templates, separate pages and selected-element edits. Adapt this as a much simpler three-stage merchant editor; don't assume a need for full layer editing.
+- [Designer workspace](https://www.magnific.com/app/tools/designer) — directly observed live home, Home/My designs toggle, collections, New design, Import, clear side navigation, breadcrumbs and category filters. Opened the Menu category and visually inspected two screenfuls: cover-plus-inner-pages, light type-led menu, bold food photography, dark takeaway menus, prices and section groupings. Transfer the clear template library and distinct print styles, not licensed assets. No creation, modification, credits, stock download, paid templates, generation, account sharing or publishing performed.
+
+Limits: The gallery and public editor illustrations were viewed; a real editing/save/export or licensing workflow was not tested. No claims about conversion, real app cost or runtime performance are based on those visuals.

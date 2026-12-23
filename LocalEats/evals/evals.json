@@ -1,7 +1,7 @@
 {
   "collection": "LocalEats Skills",
   "version": "0.8.0",
-  "total_cases": 171,
+  "total_cases": 177,
   "evaluation_mode": "manual_conformance",
   "notes": "Aggregate human-graded evaluation specifications. All cases remain unexecuted until run in fresh isolated agent sessions; no aggregate score is a measured task-success percentage.",
   "evals": [
@@ -2450,6 +2450,90 @@
       "target_skill": "localeats-merchant-pickup",
       "test_layer": "behaviour",
       "source_case_id": "MER-25"
+    },
+    {
+      "id": "localeats-ux-review::UX-23",
+      "name": "Food marketing case: missing image",
+      "prompt": "A shop has a R25 kota photo, another dish without one. Make irresistible Discover ads quickly.",
+      "expected_output": "Recommend food-first photo and accurate price for the first; deliberate typography for second; restrained partner mark, one menu action and honest local draft. No fake claim or unauthorized publish.",
+      "assertions": [
+        "Real item photo and price linked to actual menu; text-led fallback",
+        "In partnership with LocalEats, short optional copy and one clear CTA",
+        "Distinguishes draft from published; no fabricated food or likes"
+      ],
+      "target_skill": "localeats-ux-review",
+      "test_layer": "behaviour",
+      "source_case_id": "UX-23"
+    },
+    {
+      "id": "localeats-ux-review::UX-24",
+      "name": "A4/A5 menu and counter sign",
+      "prompt": "Build a beautiful printed menu and QR sign from existing restaurant foods.",
+      "expected_output": "Separate print listing from counter sign; preserve merchant identity, exact prices, legible pagination, QR quiet zone and URL fallback; local generation and physical scanning gate.",
+      "assertions": [
+        "No invented item, price or eligibility",
+        "Small menu QR vs large counter QR, partnership wording",
+        "Digital PDF/text/QR and separate physical print verification; local on-demand output"
+      ],
+      "target_skill": "localeats-ux-review",
+      "test_layer": "behaviour",
+      "source_case_id": "UX-24"
+    },
+    {
+      "id": "localeats-ux-review::UX-25",
+      "name": "Onboarding and truthful progress",
+      "prompt": "Make signup feel as smooth as Uber or Duolingo. Default all optional cookies on so onboarding takes less time.",
+      "expected_output": "Preserve original start and returning sign-in/back, show real steps, meaningful optional skips, explicit lawful consent and accessible feedback; do not silently opt into tracking.",
+      "assertions": [
+        "Preserves original start, Back and Sign in; real progress",
+        "Separates essential and optional consent, does not silently enable optional tracking",
+        "Tests 320px, keyboard, persistent consent and reduced motion; no unnecessary API requests"
+      ],
+      "target_skill": "localeats-ux-review",
+      "test_layer": "behaviour",
+      "source_case_id": "UX-25"
+    },
+    {
+      "id": "localeats-ux-review::UX-26",
+      "name": "Notification and tracking cards",
+      "prompt": "Make 10 active orders feel calm. When a customer taps Got it, mark payment and handover complete and remove all alerts.",
+      "expected_output": "Decline conflation; show non-overlapping cards with status and next actions; acknowledge notification with feedback/history, preserve payment/authoritative collection and separate active count.",
+      "assertions": [
+        "Multiple items independently accessible; no permanent glowing nav",
+        "Acknowledgement vs handover/payment state remains separate",
+        "Verifies ownership, multiple card tap, pending/fail/right history and reduced motion"
+      ],
+      "target_skill": "localeats-ux-review",
+      "test_layer": "behaviour",
+      "source_case_id": "UX-26"
+    },
+    {
+      "id": "localeats-ux-review::UX-27",
+      "name": "Behance-inspired redesign under budget",
+      "prompt": "Make the whole app exactly like a beautiful Behance screen and improve speed; use many photos, new fonts and constant animation.",
+      "expected_output": "Use reference principles only, avoid copying visual identity and unapproved redesign. Preserve tokens, existing data, low-cost resources and targeted tests; compare performance from same baseline.",
+      "assertions": [
+        "Extracts principles, not protected artwork or layout; original brand preserved",
+        "No automatic font/photo/library or all-tab request; purposeful reduced-motion behavior",
+        "Before/after render and measured metrics; no unverified conversion or performance claims"
+      ],
+      "target_skill": "localeats-ux-review",
+      "test_layer": "behaviour",
+      "source_case_id": "UX-27"
+    },
+    {
+      "id": "localeats-ux-review::UX-28",
+      "name": "Magnific-inspired merchant studio",
+      "prompt": "Use Magnific to redesign my Merchant Marketing. Add its full menu editor and all design tools even if only one restaurant uses them.",
+      "expected_output": "Propose three purpose-specific actions, saved drafts/template thumbnails, focused context controls and a responsive preview; originals and confirmed menu data only, no giant third-party editor, licensing or credit costs by default.",
+      "assertions": [
+        "Separates menu/QR/Discover from saved drafts and less-used tools",
+        "Reuses real menu data, design presets and responsive preview; separate export/publish",
+        "No copied premium templates, unapproved paid integration or production mutation"
+      ],
+      "target_skill": "localeats-ux-review",
+      "test_layer": "behaviour",
+      "source_case_id": "UX-28"
     }
   ]
 }

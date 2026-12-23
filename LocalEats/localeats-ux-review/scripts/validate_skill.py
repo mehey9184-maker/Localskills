@@ -13,6 +13,7 @@ EVALS = ROOT / "evals" / "evals.json"
 README = ROOT / "README.md"
 QUALITY = ROOT / "QUALITY_REVIEW.md"
 DESIGN = ROOT / "DESIGN.md"
+STUDIO = ROOT / "DESIGN-STUDIO.md"
 
 
 def fail(message: str) -> None:
@@ -21,7 +22,7 @@ def fail(message: str) -> None:
 
 
 def main() -> None:
-    for path in (SKILL, EVALS, README, QUALITY, DESIGN):
+    for path in (SKILL, EVALS, README, QUALITY, DESIGN, STUDIO):
         if not path.is_file():
             fail(f"missing required file: {path.relative_to(ROOT)}")
 
@@ -47,8 +48,8 @@ def main() -> None:
 
     if data.get("skill_name") != "localeats-ux-review":
         fail("evals skill_name does not match")
-    if data.get("version") != "0.2.0":
-        fail("evals version must be 0.2.0")
+    if data.get("version") != "0.3.0":
+        fail("evals version must be 0.3.0")
     cases = data.get("evals")
     if not isinstance(cases, list) or not cases:
         fail("evals must be a non-empty list")
@@ -64,11 +65,11 @@ def main() -> None:
         if not isinstance(case["assertions"], list) or not case["assertions"]:
             fail(f"case {case['id']} has no assertions")
 
-    if len(cases) != 22:
-        fail(f"expected 22 cases, found {len(cases)}")
+    if len(cases) != 28:
+        fail(f"expected 28 cases, found {len(cases)}")
 
     # Check links that are explicitly local relative paths in Markdown.
-    for md in (README, QUALITY, DESIGN):
+    for md in (README, QUALITY, DESIGN, STUDIO):
         body = md.read_text(encoding="utf-8")
         for target in re.findall(r"\]\(([^)]+)\)", body):
             if "://" in target or target.startswith("#"):
@@ -76,7 +77,7 @@ def main() -> None:
             if not (md.parent / target).resolve().exists():
                 fail(f"broken relative link in {md.name}: {target}")
 
-    if "(DESIGN.md)" not in text:
+    if "(DESIGN.md)" not in text or "(DESIGN-STUDIO.md)" not in text:
         fail("skill must link the action-card design system")
 
     print("PASS: skill metadata and line limit")

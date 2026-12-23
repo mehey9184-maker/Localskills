@@ -3,9 +3,9 @@ name: localeats-ux-review
 description: >-
   Audits and improves the usability, accessibility, clarity, trust, responsiveness and
   interaction design of LocalEats customer and merchant interfaces. Use for a UX audit,
-  screen or flow review, accessibility review, usability test plan, interaction feedback,
+  screen or flow review, visual design or polish, onboarding, food cards, printable menus, QR signs, Discover creative, accessibility review, usability test plan, interaction feedback,
   navigation or responsive-layout problem. Do not use for product-roadmap approval,
-  formal market/customer-demand research, growth campaigns, backend implementation,
+  formal market/customer-demand research, campaign strategy/distribution, backend implementation,
   security approval or routine copywriting unrelated to a user-interface problem.
 ---
 
@@ -19,7 +19,7 @@ A screen is not good UX merely because it looks modern. It must help the intende
 
 ## Founder-approved UI finish
 
-For actionable cards and interaction polish, read [DESIGN.md](DESIGN.md). It translates the founder’s Stitch-inspired, iPhone-like quality preference into LocalEats-specific typography, hierarchy, restrained shadow, touch-target and motion rules. Prioritize usability and reliability over decorative effects; never replace established branding/layout or introduce continuous animations simply for polish.
+For actionable cards and interaction polish, read [DESIGN.md](DESIGN.md). For creative design, food marketing assets, menu/QR, signup, checkout or richer polish, read [DESIGN-STUDIO.md](DESIGN-STUDIO.md) only when relevant. It translates the founder’s Stitch-inspired, iPhone-like quality preference into LocalEats-specific typography, hierarchy, restrained shadow, touch-target and motion rules. Prioritize usability and reliability over decorative effects; never replace established branding/layout or introduce continuous animations simply for polish.
 
 ## Scope and handoffs
 
@@ -34,7 +34,7 @@ Use this skill for:
 Do not use this skill to:
 - decide whether a new feature belongs on the roadmap or whether it has commercial value — use Product Strategy;
 - establish market demand, run formal discovery interviews or make population-level claims — use Customer Research;
-- plan acquisition campaigns, promotional copy or merchant sales — use Growth & Marketing;
+- plan acquisition campaigns, distribution, promotional strategy or merchant sales — use Growth & Marketing; visual design of approved food/menu/Discover creatives belongs here;
 - change APIs, persistence, permissions, order logic, production flags or implementation — hand technical changes to Engineering Delivery and the relevant repository skill;
 - override the owner, security rules, backend truth, release gates or merchant/customer pickup policy.
 

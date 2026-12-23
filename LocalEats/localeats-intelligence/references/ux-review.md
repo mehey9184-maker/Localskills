@@ -4,7 +4,7 @@ Use `../localeats-ux-review/SKILL.md` for dedicated customer/merchant UX work. T
 
 ## Routing boundaries
 
-- Route screen, flow, responsive, interaction, accessibility or usability review to `localeats-ux-review`.
+- Route screen, flow, visual design or polish, food cards, print menus, QR signs, Discover creative, responsive, interaction, accessibility or usability review to `localeats-ux-review`.
 - Route roadmap value, feature approval, pricing or business-model decisions to Product Strategy.
 - Route formal interviews, sample design or customer-demand claims to Customer Research.
 - Route campaigns, merchant pitches or acquisition copy to Growth & Marketing.

@@ -106,3 +106,9 @@ These files contain historical and draft records alongside current instructions.
 ## Release position
 
 Suitable for owner review and controlled isolated agent evaluation. Not performance-certified. Not authority to redesign, implement, merge, deploy, spend, contact participants, change production data or override product/security policy.
+
+## 23 December 2026 — Design Studio extension, v0.3.0
+
+Observed six Behance case studies and Magnific's public navigation, Designer overview and live menu template gallery. Added focused creative workflow and six new scenario specifications (UX-23–28), preserving action-card design and existing UX truth/permission rules. No third-party artwork, personal data or paid assets copied into this repository.
+
+Formative behavior check: the creative reviewer examined the same meal/menu brief before and after reading the updated Design Studio. The no-new-skill baseline already suggested photo/price, aligned print, no fake data and partner branding. After reading both SKILL.md and DESIGN-STUDIO.md, it explicitly refused copying the Behance design or performing unapproved live publication, gave concrete brand/print/contrast/QR targets, separated authorized photo and price from design, and identified missing shop/item/link details. It reported no actual rendering or user research. The baseline UX reviewer also recommended step-by-step onboarding, persistent consent, reduced motion and independent order cards. These are small contextual exercises, not clean-session controlled benchmarks. All 28 UX scenario specifications and the aggregate suite remain available for independent validation; the structural validator cannot establish user task success.
