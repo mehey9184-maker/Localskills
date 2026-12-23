@@ -49,3 +49,7 @@ Supporting official guidance: [Apple design principles](https://developer.apple.
 - [Designer workspace](https://www.magnific.com/app/tools/designer) — directly observed live home, Home/My designs toggle, collections, New design, Import, clear side navigation, breadcrumbs and category filters. Opened the Menu category and visually inspected two screenfuls: cover-plus-inner-pages, light type-led menu, bold food photography, dark takeaway menus, prices and section groupings. Transfer the clear template library and distinct print styles, not licensed assets. No creation, modification, credits, stock download, paid templates, generation, account sharing or publishing performed.
 
 Limits: The gallery and public editor illustrations were viewed; a real editing/save/export or licensing workflow was not tested. No claims about conversion, real app cost or runtime performance are based on those visuals.
+
+### Further Magnific gallery reference — owner correction
+
+Revisited the existing Designer Menu gallery after the founder rejected a flat Calm-style menu. Observed three useful pattern families: dramatic dark backgrounds with warm diagonal bands and circular food crops; saturated yellow/red poster layouts with large typographic headings; lighter green/cream editorial menus with illustrations around the edges and legible content zones. New skill separates expressive finished marketing from the quiet editor. No template or paid artwork was used or copied. The visual library was inspiration for original background geometry only.

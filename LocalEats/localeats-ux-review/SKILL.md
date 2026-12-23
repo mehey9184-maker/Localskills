@@ -19,7 +19,7 @@ A screen is not good UX merely because it looks modern. It must help the intende
 
 ## Founder-approved UI finish
 
-For actionable cards and interaction polish, read [DESIGN.md](DESIGN.md). For creative design, food marketing assets, menu/QR, signup, checkout or richer polish, read [DESIGN-STUDIO.md](DESIGN-STUDIO.md) only when relevant. It translates the founder’s Stitch-inspired, iPhone-like quality preference into LocalEats-specific typography, hierarchy, restrained shadow, touch-target and motion rules. Prioritize usability and reliability over decorative effects; never replace established branding/layout or introduce continuous animations simply for polish.
+For actionable cards and interaction polish, read [DESIGN.md](DESIGN.md). For creative design, food marketing assets, menu/QR, signup, checkout or richer polish, read [DESIGN-STUDIO.md](DESIGN-STUDIO.md) only when relevant. It translates the founder’s Stitch-inspired, iPhone-like quality preference into LocalEats-specific typography, hierarchy, restrained shadow, touch-target and motion rules. Prioritize usability and reliability in operational UI; finished food marketing has a separate expressive art-direction gate in DESIGN-STUDIO.md §4B. Do not mistake a sparse office-document menu for attractive marketing. Preserve established branding/layout and avoid continuous animations simply for polish.
 
 ## Scope and handoffs
 
