@@ -21,6 +21,8 @@ A screen is not good UX merely because it looks modern. It must help the intende
 
 For actionable cards and interaction polish, read [DESIGN.md](DESIGN.md). For creative design, food marketing assets, menu/QR, signup, checkout or richer polish, read [DESIGN-STUDIO.md](DESIGN-STUDIO.md) only when relevant. It translates the founder’s Stitch-inspired, iPhone-like quality preference into LocalEats-specific typography, hierarchy, restrained shadow, touch-target and motion rules. Prioritize usability and reliability in operational UI; finished food marketing has a separate expressive art-direction gate in DESIGN-STUDIO.md §§4B–4C; apply its five-gate Appetite, Hierarchy, Trust, Craft and Action review to the actual finished menu, QR sign and post. Do not mistake a sparse office-document menu or functional QR leaflet for attractive food marketing; compare the finished artwork with relevant references. Preserve established branding/layout and avoid continuous animations simply for polish. For reference-driven design or a repeated Marketing review, apply DESIGN-STUDIO.md §4D: semantic tokens, evidence-graded reference comparison, independent critique and artifact/state verification; record Keep / Fix / Quick win.
 
+For a full screen, cross-app or first-time journey review, also read [PATTERNS.md](PATTERNS.md) and [DESIGN.md §3B](DESIGN.md#3b-unified-visual-language-deliberate-density-not-cramped-screens-23-dec-2026). Apply the five-layer review (system principles, design language, components, interaction patterns and LocalEats-specific extensions) and record Keep / Fix / Not tested with evidence and acceptance checks. Use shared components before inventing new ones.
+
 ## Scope and handoffs
 
 Use this skill for:
