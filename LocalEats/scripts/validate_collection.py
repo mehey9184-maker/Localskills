@@ -19,6 +19,7 @@ SKILL_DIRS = [
     "localeats-growth-marketing",
     "localeats-ux-review",
     "localeats-engineering-delivery",
+    "localeats-security-review",
     "localeats-pickup-launch",
     "localeats-merchant-pickup",
 ]

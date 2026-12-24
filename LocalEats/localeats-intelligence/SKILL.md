@@ -39,7 +39,8 @@ Do **not** activate it for a narrow task that belongs to one specialist. Do not 
 | Interviews, feedback analysis, customer/merchant objections or market discovery | `../localeats-customer-research/SKILL.md` |
 | Merchant acquisition, sales pitches, copywriting or campaigns | `../localeats-growth-marketing/SKILL.md` |
 | Interface, usability, accessibility or customer journey | `../localeats-ux-review/SKILL.md` |
-| Bug diagnosis, architecture, security, testing or release engineering | `../localeats-engineering-delivery/SKILL.md` |
+| Dedicated app security scan, vulnerability/PR security review, or finding triage | `../localeats-security-review/SKILL.md` |
+| Bug diagnosis, architecture, security implementation, testing or release engineering | `../localeats-engineering-delivery/SKILL.md` |
 
 Start with **one** specialist. Load a second only when the task genuinely crosses domains and its instructions will materially change the decision or work. Add another only when evidence reveals a specific missing discipline. Never load all specialists by default. If a specialist is unavailable in the active client or cannot be read, say so; do not claim to have used it. Continue with the minimum relevant procedure and make the limitation visible only if it affects the result.
 

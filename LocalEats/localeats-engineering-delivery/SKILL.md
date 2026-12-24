@@ -72,6 +72,8 @@ Do not expand to another repository just because it exists. Cross-repository ins
 
 ## Integrity, security and privacy
 
+For a dedicated vulnerability scan, PR security review or suspicious CodeRabbit/other scanner report, invoke [LocalEats Security Review](../localeats-security-review/SKILL.md). It traces source to sink, verifies reachability, grades confidence, reproduces findings in isolated fixtures and records positive/negative regression evidence. This engineering skill still owns implementation and release gates. Do not load the security reviewer for unrelated low-risk edits.
+
 - Server/API/database authority owns identity, shop ownership/approval, prices, quote totals, order status, payment confirmation, availability and durable persistence wherever the current architecture assigns it.
 - Client state, optimistic UI, localStorage, cached reads, screenshots, HTTP 200 alone or toast text do not prove a business mutation succeeded. Require authoritative receipts/read-back tied to the correct user, shop, resource, action and revision where the API contract supports them.
 - Validate on the server: input schema, authentication, ownership, role, tenant/shop scope, state transition, limits, idempotency and concurrency/revision. Test negative and cross-tenant access, not only the happy path.

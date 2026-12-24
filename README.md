@@ -1,6 +1,6 @@
 # LocalSkills
 
-**Collection revision: 0.8.0.** All eight skills have undergone adversarial specification review and revision. Their evaluations remain unexecuted in isolated agent sessions.
+**Collection revision: 0.9.0.** Nine LocalEats skills. Security Review has one independent source-only fixture exercise; full scenario and scanner-parity evaluation remain outstanding.
 
 A home for independent, reusable skills supporting the LocalEats ecosystem and future local ventures.
 
@@ -15,6 +15,7 @@ LocalSkills/
     ├── localeats-growth-marketing/
     ├── localeats-ux-review/
     ├── localeats-engineering-delivery/
+    ├── localeats-security-review/
     ├── localeats-pickup-launch/       # snapshot from LocalEats-app
     ├── localeats-merchant-pickup/     # snapshot from LocalEats-Dashboard.2
     ├── evals/

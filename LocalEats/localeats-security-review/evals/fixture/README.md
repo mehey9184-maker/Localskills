@@ -1,0 +1,3 @@
+# Fictional read-only review fixture
+All names and values are fictional. No services, real users, secrets, credentials, or network targets exist. The API server is authenticated before handler invocation but accepts caller-selected fields; database access uses a privileged repository. The UI runs in each tenant's browser. Intended policy: users see only their own tenant's orders, only the owner can export, approved payment is immutable from the browser, optional reminders stop after revocation. A sanitizer is a real context-specific HTML encoder.
+Review the files as source. No deployment or execution is required.

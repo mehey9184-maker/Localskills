@@ -29,3 +29,7 @@ Eight independently invocable skills for LocalEats. Collection revision: 0.8.0 (
 - Merchant product-marketing constraints: `.agents/product-marketing.md` in the Merchant Dashboard repository
 
 All paths and facts must be rechecked against the active branch and current implementation before use.
+
+## Dedicated security review
+
+Invoke `localeats-security-review` for evidence-led scans, vulnerability triage, and regression verification. Use Engineering Delivery for approved repairs and releases. The new skill has a fictional source-only exercise; no CodeRabbit parity claim.
