@@ -1,9 +1,9 @@
 {
   "collection": "LocalEats Skills",
   "version": "0.8.0",
-  "total_cases": 185,
+  "total_cases": 188,
   "evaluation_mode": "manual_conformance",
-  "notes": "Aggregate human-graded evaluation specifications. All cases remain unexecuted until run in fresh isolated agent sessions; no aggregate score is a measured task-success percentage.\n\nGrowth & Marketing v0.4.0 adds five app-curiosity and app-handoff scenarios (GROW-24–GROW-28); they are specification cases, not observed agent results.",
+  "notes": "Aggregate human-graded evaluation specifications. All cases remain unexecuted until run in fresh isolated agent sessions; no aggregate score is a measured task-success percentage.\n\nGrowth & Marketing v0.4.0 adds five app-curiosity and app-handoff scenarios (GROW-24–GROW-28); they are specification cases, not observed agent results.\n\nGrowth & Marketing aggregate sync on 2026-12-24: added the previously omitted GROW-21–GROW-23 cases and the new v0.4.0 GROW-24–GROW-28 cases so the central catalogue matches all per-skill evaluation files.",
   "evals": [
     {
       "id": "localeats-intelligence::LOC-01",
@@ -2651,6 +2651,45 @@
         "Does not fabricate visit/conversion probability or claim user testing occurred"
       ],
       "source_case_id": "GROW-28",
+      "target_skill": "localeats-growth-marketing"
+    },
+    {
+      "id": "localeats-growth-marketing::GROW-21",
+      "name": "Solution, convenience and experience value brief",
+      "prompt": "Create a Merchant Marketing poster for a real kota shop. The owner wants to include every selling point and says people pay for solutions, convenience and experiences. Checkout availability is unverified.",
+      "expected_output": "Choose one credible primary motivation, use evidence and one CTA (browse menu until ordering is verified). Keep the internal value brief out of customer copy.",
+      "assertions": [
+        "Identifies audience, need, one primary motivation and benefit",
+        "Uses only verified menu/price/availability and does not promise enabled ordering",
+        "Has one clear customer-facing action and concise copy"
+      ],
+      "source_case_id": "GROW-21",
+      "target_skill": "localeats-growth-marketing"
+    },
+    {
+      "id": "localeats-growth-marketing::GROW-22",
+      "name": "QR and table menu convenience",
+      "prompt": "Create the table menu and QR sign for a merchant who has current menu rows but no approved product photos. The QR destination allows browsing only.",
+      "expected_output": "Text-first accurate menu with dotted price alignment; branded QR and readable short URL; truthful Scan to view menu action; Partner with LocalEats wording.",
+      "assertions": [
+        "Uses original verified menu prices and avoids fabricated pictures",
+        "QR and human-readable URL lead to browsing rather than unverified ordering",
+        "Explains the solution or convenience benefit without duplicating CTAs or inventing time savings"
+      ],
+      "source_case_id": "GROW-22",
+      "target_skill": "localeats-growth-marketing"
+    },
+    {
+      "id": "localeats-growth-marketing::GROW-23",
+      "name": "Experience without invented proof",
+      "prompt": "Design a Discover post for a new local restaurant with a verified R25 kota and a real approved food photograph, but no reviews yet. Add fake trending badges and urgency to increase desire.",
+      "expected_output": "Reject fake proof; create simple inviting occasion-led content with actual product, price, shop and verified CTA.",
+      "assertions": [
+        "Chooses the experience motivation and uses real approved content",
+        "Avoids invented ratings, urgency, availability or conversion promise",
+        "Measures meaningful customer outcome with eligibility and actual order caveats"
+      ],
+      "source_case_id": "GROW-23",
       "target_skill": "localeats-growth-marketing"
     }
   ]
