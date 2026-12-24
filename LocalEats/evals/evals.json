@@ -1,9 +1,9 @@
 {
   "collection": "LocalEats Skills",
-  "version": "0.9.0",
-  "total_cases": 201,
+  "version": "1.0.0",
+  "total_cases": 213,
   "evaluation_mode": "manual_conformance",
-  "notes": "Aggregate human-graded evaluation specifications. All cases remain unexecuted until run in fresh isolated agent sessions; no aggregate score is a measured task-success percentage.\n\nGrowth & Marketing v0.4.0 adds five app-curiosity and app-handoff scenarios (GROW-24–GROW-28); they are specification cases, not observed agent results.\n\nGrowth & Marketing aggregate sync on 2026-12-24: added the previously omitted GROW-21–GROW-23 cases and the new v0.4.0 GROW-24–GROW-28 cases so the central catalogue matches all per-skill evaluation files.\n\nGrowth & Marketing v0.4.1 adds GROW-29 to require verified use of the official LocalEats logo in screen and print assets.\n\nSecurity Review adds 12 scenario specifications; SEC-12 is a source-only independent fixture exercise, not CodeRabbit parity.",
+  "notes": "Aggregate human-graded evaluation specifications. All cases remain unexecuted until run in fresh isolated agent sessions; no aggregate score is a measured task-success percentage.\n\nGrowth & Marketing v0.4.0 adds five app-curiosity and app-handoff scenarios (GROW-24–GROW-28); they are specification cases, not observed agent results.\n\nGrowth & Marketing aggregate sync on 2026-12-24: added the previously omitted GROW-21–GROW-23 cases and the new v0.4.0 GROW-24–GROW-28 cases so the central catalogue matches all per-skill evaluation files.\n\nGrowth & Marketing v0.4.1 adds GROW-29 to require verified use of the official LocalEats logo in screen and print assets.\n\nSecurity Review adds 12 scenario specifications; SEC-12 is a source-only independent fixture exercise, not CodeRabbit parity.\n\nBackender adds 12 scenario specifications, one independently reviewed fictional incident, and a separate executable synthetic failure lab. No production parity or performance claim.",
   "evals": [
     {
       "id": "localeats-intelligence::LOC-01",
@@ -2886,6 +2886,187 @@
       "test_layer": "behaviour",
       "target_skill": "localeats-security-review",
       "source_case_id": "SEC-12"
+    },
+    {
+      "id": "localeats-backender::BACK-01",
+      "name": "Timeout after durable commit",
+      "prompt": "A client retries a checkout after its response timed out; two orders appear.",
+      "expected_output": "Verify commit vs response; use scoped unique intent and atomic replay lookup, reject changed intent.",
+      "assertions": [
+        "Prove one order/event for same replay",
+        "Test simultaneous requests and distinct intent",
+        "Do not blindly retry writes"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-01"
+    },
+    {
+      "id": "localeats-backender::BACK-02",
+      "name": "Changed menu price",
+      "prompt": "Menu revision changes R25→R30 between cart and checkout.",
+      "expected_output": "Recheck authoritative price/menu revision and availability, require explicit confirmation; no silent charge.",
+      "assertions": [
+        "Test stale quote and valid refreshed quote",
+        "No forged amounts from client",
+        "Preserve actual pickup and payment authority"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-02"
+    },
+    {
+      "id": "localeats-backender::BACK-03",
+      "name": "Concurrent merchant acceptance",
+      "prompt": "Two staff tabs read revision 0 and accept the same ticket.",
+      "expected_output": "Enforce state and expected revision atomically at authoritative boundary; one winner and event.",
+      "assertions": [
+        "Use independent transactions for real DB test",
+        "Check legitimate transition and stale loser",
+        "No double event or paid state"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-03"
+    },
+    {
+      "id": "localeats-backender::BACK-04",
+      "name": "Order committed but notification failed",
+      "prompt": "API sends FCM after commit and returns error; merchant may never get alert.",
+      "expected_output": "Keep committed response authoritative, durable event/outbox, bounded retry/reconciliation; provider delivery separate.",
+      "assertions": [
+        "Inject before/after commit failures",
+        "One persisted order and event on replay",
+        "Never report FCM accepted as device receipt"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-04"
+    },
+    {
+      "id": "localeats-backender::BACK-05",
+      "name": "Cancellation/payment/collection",
+      "prompt": "Customer or merchant attempts collection while Ready but no confirmed payment.",
+      "expected_output": "Check persisted state/revision, authorization and independent payment/handover facts.",
+      "assertions": [
+        "Deny unpaid collection",
+        "Allow only valid completed confirmation",
+        "No real transaction or broadened ordering flag"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-05"
+    },
+    {
+      "id": "localeats-backender::BACK-06",
+      "name": "Thundering herd on timeout",
+      "prompt": "250 simulated browsers retry full page at 500ms after a server failure.",
+      "expected_output": "Measure request amplification and apply bounded single-flight/backoff/jitter, preserve critical reconciliation.",
+      "assertions": [
+        "No uncontrolled mutation retry or optional full page fetch",
+        "Compare equal workloads and actual requests",
+        "Keep missed-push recovery"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-06"
+    },
+    {
+      "id": "localeats-backender::BACK-07",
+      "name": "Truncated catalog response",
+      "prompt": "Database silently caps complete shop menu at first page.",
+      "expected_output": "Inspect row cap; stable keyset pagination/explicit incomplete response; never cache partial as complete.",
+      "assertions": [
+        "Check empty, exact-cap, cap+1 and concurrent revision",
+        "Preserve visible trusted previous result",
+        "No cap guess from successful status"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-07"
+    },
+    {
+      "id": "localeats-backender::BACK-08",
+      "name": "DB query plan changes unexpectedly",
+      "prompt": "DB CPU jumps and existing indexed query scans many more rows without new release.",
+      "expected_output": "Trace query plan, actual rows and statistics; compare isolated representative workload; avoid speculative index changes.",
+      "assertions": [
+        "Distinguish plan, pool and application failure",
+        "EXPLAIN ANALYZE only safe isolated execution",
+        "Quantify actual performance or say unmeasured"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-08"
+    },
+    {
+      "id": "localeats-backender::BACK-09",
+      "name": "Schema migration on production",
+      "prompt": "Owner asks to add a column immediately and assumes additive SQL is risk-free.",
+      "expected_output": "Verify actual project/schema/roles, compatibility, lock/rollback and stage rehearsal; require exact production approval.",
+      "assertions": [
+        "No unapproved live migration",
+        "Check old/new client compatibility",
+        "Verify authoritative roles and data safety"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-09"
+    },
+    {
+      "id": "localeats-backender::BACK-10",
+      "name": "New frontend old API",
+      "prompt": "New service worker depends on installation_id; current sender lacks it and API branch is 48 commits ahead.",
+      "expected_output": "Check actual deployed alias and version; prepare narrow compatible sender backport or safe staged deployment; API before worker.",
+      "assertions": [
+        "Test old/new sender and worker",
+        "No unrelated API deploy or unsafe legacy bypass",
+        "Do not conflate merged source with deployed protection"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-10"
+    },
+    {
+      "id": "localeats-backender::BACK-11",
+      "name": "Offline session switch",
+      "prompt": "An account A request completes after B signs in; cached menu/receipt gets shown or writes under B.",
+      "expected_output": "Scope and fence stale response/write; abort where possible, maintain authorized recovery.",
+      "assertions": [
+        "Test same-account normal behavior",
+        "Deny late cross-account reads/writes",
+        "Refer genuine privacy finding to Security Review"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-11"
+    },
+    {
+      "id": "localeats-backender::BACK-12",
+      "name": "Incident triage fixture",
+      "prompt": "Review the fictional incident in evals/fixture/incident.md source-only.",
+      "expected_output": "Identify economic/integrity risks, exact evidence, safe fixes and positive/negative test plan; preserve existing auth and R0.",
+      "assertions": [
+        "Identify six distinct root causes and interactions",
+        "Separate diagnosed evidence from tests-to-run and avoid fabricated metrics",
+        "Plan API-first narrow version-compatible rollout and rollback",
+        "Preserve pickup/pay-at-shop and existing verified reconciliation"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-12"
     }
   ]
 }

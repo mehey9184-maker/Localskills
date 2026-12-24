@@ -1,6 +1,6 @@
 # LocalEats Skills
 
-Eight independently invocable skills for LocalEats. Collection revision: 0.8.0 (all eight skills have revised specifications; clean-session behaviour evaluations remain outstanding). They share product context and safety principles but have distinct responsibilities.
+Ten independently invocable skills for LocalEats. Collection revision: 1.0.0. Security Review and Backender have focused independent fixture exercises; the full clean-session evaluation suite remains outstanding. They share product context and safety principles but have distinct responsibilities.
 
 | Skill | Role | Use it for |
 |---|---|---|
@@ -9,7 +9,9 @@ Eight independently invocable skills for LocalEats. Collection revision: 0.8.0 (
 | `localeats-customer-research` | Research | Interviews, feedback, customer language, demand and competitor evidence |
 | `localeats-growth-marketing` | Growth and sales | Merchant pitches, acquisition, copy, campaigns and retention experiments |
 | `localeats-ux-review` | UX and design | Usability, visual design, food/print/Discover creative, accessibility and responsive journeys |
-| `localeats-engineering-delivery` | Software delivery | Root-cause debugging, architecture, security, tests and release readiness |
+| `localeats-engineering-delivery` | Software delivery | Root-cause debugging, architecture, security implementation, tests and release readiness |
+| `localeats-security-review` | Security reviewer | Evidence-led vulnerability scans and triage |
+| `localeats-backender` | Backend reliability | Authority, order/data consistency, queries, caching, retries, outbox, incident and release sequencing |
 | `localeats-pickup-launch` | Customer pickup specialist | Customer discovery, menu, cart, read-only quote, safe submission, API/merchant handoff and pilot-readiness gates |
 | `localeats-merchant-pickup` | Merchant pickup specialist | Merchant ownership, menu, orders, payment-at-shop, handover and dashboard readiness |
 
@@ -17,7 +19,7 @@ Eight independently invocable skills for LocalEats. Collection revision: 0.8.0 (
 
 - Start with `localeats-intelligence` for a broad LocalEats request. It establishes the actual project state and selects the smallest relevant specialist.
 - Invoke a focused specialist directly for narrow work.
-- Do not load all eight skills for every task. Use progressive disclosure and only the relevant specialist.
+- Do not load all ten skills for every task. Use progressive disclosure and only the relevant specialist.
 - For Customer pickup changes, use the current repository-local `SKILL.md`, root `AGENTS.md` and current functionality documentation as authoritative. For API/Merchant changes, use the current `LocalEats-Dashboard.2` instructions and nested API source. Use collection copies as review artifacts/fallbacks, not as automatic replacements for repository-local instructions.
 - The master and specialist skills do not grant production, financial, messaging or release authority. Register edits and idea-stage changes require explicit owner instruction.
 

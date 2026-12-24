@@ -39,6 +39,7 @@ Do **not** activate it for a narrow task that belongs to one specialist. Do not 
 | Interviews, feedback analysis, customer/merchant objections or market discovery | `../localeats-customer-research/SKILL.md` |
 | Merchant acquisition, sales pitches, copywriting or campaigns | `../localeats-growth-marketing/SKILL.md` |
 | Interface, usability, accessibility or customer journey | `../localeats-ux-review/SKILL.md` |
+| Backend reliability, order/API/data logic, database performance, failure/rollout investigation | `../localeats-backender/SKILL.md` |
 | Dedicated app security scan, vulnerability/PR security review, or finding triage | `../localeats-security-review/SKILL.md` |
 | Bug diagnosis, architecture, security implementation, testing or release engineering | `../localeats-engineering-delivery/SKILL.md` |
 
