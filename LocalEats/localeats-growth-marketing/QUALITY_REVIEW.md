@@ -50,6 +50,7 @@ These are evaluation specifications only. They are not measured skill success ra
 - Retrieved the current Growth & Marketing skill, evaluation JSON and prior quality review from the default branch of `mehey9184-maker/Localskills`.
 - Added the v0.4.0 app-handoff workflow and five distinct evaluation specifications.
 - Parsed and structurally checked the updated evaluation JSON, including unique scenario IDs.
+- Reconciled the central LocalEats evaluation catalogue: all 188 per-skill cases across the eight skills are present exactly once; the aggregate count matches the array and no expected case ID is missing. This also restores three Growth cases that were already in the specialist suite but absent from the aggregate.
 - Built a new HTML concept with a QR target, readable destination fallback, responsive layout and a print stylesheet; the exported QR was decoded locally and its target compared with the visible CTA URL.
 - Checked the HTML for required app-handoff sections, the illustrative-image disclosure, unsupported delivery/online-payment promises, and basic structural validity.
 
