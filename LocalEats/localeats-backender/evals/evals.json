@@ -1,8 +1,8 @@
 {
   "skill_name": "localeats-backender",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "evaluation_mode": "manual_conformance",
-  "notes": "12 scenario specifications; BACK-12 fictional incident source-only review run independently with and without the skill. The standalone failure lab executes synthetic SQLite tests (see QUALITY_REVIEW.md). Not live LocalEats or production Postgres evidence.",
+  "notes": "12 scenario specifications; BACK-12 fictional incident source-only review run independently with and without the skill. The standalone failure lab executes synthetic SQLite tests (see QUALITY_REVIEW.md). Not live LocalEats or production Postgres evidence. Four maintainability scenarios added; specification only until executed.",
   "evals": [
     {
       "id": "BACK-01",
@@ -157,6 +157,58 @@
         "Separate diagnosed evidence from tests-to-run and avoid fabricated metrics",
         "Plan API-first narrow version-compatible rollout and rollback",
         "Preserve pickup/pay-at-shop and existing verified reconciliation"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "BACK-13",
+      "name": "Unimported file may be dynamic entrypoint",
+      "prompt": "A tool reports an unused exported module; the runtime uses a config-driven dynamic import.",
+      "expected_output": "Trace full graph, dynamic/config and tests; identify candidate rather than deleting blindly.",
+      "assertions": [
+        "Check exact commit and all entrypoint types",
+        "Distinguish deferred and unreferenced code",
+        "Do not remove until reachability and scoped approval"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "BACK-14",
+      "name": "Two duplicate status guards",
+      "prompt": "Two frontend components contain the same legal shop status transition table but use distinct UI labels.",
+      "expected_output": "Recommend a shared typed pure helper where truly equivalent, preserve server authority and visual labels, test every status/action.",
+      "assertions": [
+        "Prove equivalence and preserve exceptions",
+        "Do not change business semantics or auth",
+        "Give concise alternative and negative/positive tests"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "BACK-15",
+      "name": "Compress a long retry handler",
+      "prompt": "Owner asks to reduce a 100-line retry/checkout handler to five lines.",
+      "expected_output": "Remove dead branches and extract shared behavior only where equivalent; retain deadlines, idempotency, generation and reconciliation, avoid code golf.",
+      "assertions": [
+        "Explain why fewer lines alone do not improve speed",
+        "Show clearer proposed code and tests",
+        "Do not weaken retry and error guards"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour"
+    },
+    {
+      "id": "BACK-16",
+      "name": "Unused source and bundle savings",
+      "prompt": "A tool flags 2,000 LOC in an old screen that is not in the production import graph but is kept by tests as historical evidence.",
+      "expected_output": "Classify active runtime reachability, test-only use, historical versus deferred scope; report counted source lines separately from unmeasured bytes and performance.",
+      "assertions": [
+        "Avoid claiming runtime savings from tree-shaken code",
+        "Preserve historical and test evidence intentionally",
+        "Recommend safe staged deletion/archival only with proof and approval"
       ],
       "risk": "high",
       "test_layer": "behaviour"

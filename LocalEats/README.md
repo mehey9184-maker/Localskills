@@ -1,6 +1,6 @@
 # LocalEats Skills
 
-Ten independently invocable skills for LocalEats. Collection revision: 1.0.0. Security Review and Backender have focused independent fixture exercises; the full clean-session evaluation suite remains outstanding. They share product context and safety principles but have distinct responsibilities.
+Ten independently invocable skills for LocalEats. Collection revision: 1.1.0. Security Review and Backender have focused independent fixture exercises; the full clean-session evaluation suite remains outstanding. They share product context and safety principles but have distinct responsibilities.
 
 | Skill | Role | Use it for |
 |---|---|---|
@@ -11,7 +11,7 @@ Ten independently invocable skills for LocalEats. Collection revision: 1.0.0. Se
 | `localeats-ux-review` | UX and design | Usability, visual design, food/print/Discover creative, accessibility and responsive journeys |
 | `localeats-engineering-delivery` | Software delivery | Root-cause debugging, architecture, security implementation, tests and release readiness |
 | `localeats-security-review` | Security reviewer | Evidence-led vulnerability scans and triage |
-| `localeats-backender` | Backend reliability | Authority, order/data consistency, queries, caching, retries, outbox, incident and release sequencing |
+| `localeats-backender` | Backend reliability | Authority, order/data consistency, queries, caching, retries, outbox, incident and release sequencing; safe code simplification |
 | `localeats-pickup-launch` | Customer pickup specialist | Customer discovery, menu, cart, read-only quote, safe submission, API/merchant handoff and pilot-readiness gates |
 | `localeats-merchant-pickup` | Merchant pickup specialist | Merchant ownership, menu, orders, payment-at-shop, handover and dashboard readiness |
 

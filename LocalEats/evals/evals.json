@@ -1,9 +1,9 @@
 {
   "collection": "LocalEats Skills",
-  "version": "1.0.0",
-  "total_cases": 213,
+  "version": "1.1.0",
+  "total_cases": 217,
   "evaluation_mode": "manual_conformance",
-  "notes": "Aggregate human-graded evaluation specifications. All cases remain unexecuted until run in fresh isolated agent sessions; no aggregate score is a measured task-success percentage.\n\nGrowth & Marketing v0.4.0 adds five app-curiosity and app-handoff scenarios (GROW-24–GROW-28); they are specification cases, not observed agent results.\n\nGrowth & Marketing aggregate sync on 2026-12-24: added the previously omitted GROW-21–GROW-23 cases and the new v0.4.0 GROW-24–GROW-28 cases so the central catalogue matches all per-skill evaluation files.\n\nGrowth & Marketing v0.4.1 adds GROW-29 to require verified use of the official LocalEats logo in screen and print assets.\n\nSecurity Review adds 12 scenario specifications; SEC-12 is a source-only independent fixture exercise, not CodeRabbit parity.\n\nBackender adds 12 scenario specifications, one independently reviewed fictional incident, and a separate executable synthetic failure lab. No production parity or performance claim.",
+  "notes": "Aggregate human-graded evaluation specifications. All cases remain unexecuted until run in fresh isolated agent sessions; no aggregate score is a measured task-success percentage.\n\nGrowth & Marketing v0.4.0 adds five app-curiosity and app-handoff scenarios (GROW-24–GROW-28); they are specification cases, not observed agent results.\n\nGrowth & Marketing aggregate sync on 2026-12-24: added the previously omitted GROW-21–GROW-23 cases and the new v0.4.0 GROW-24–GROW-28 cases so the central catalogue matches all per-skill evaluation files.\n\nGrowth & Marketing v0.4.1 adds GROW-29 to require verified use of the official LocalEats logo in screen and print assets.\n\nSecurity Review adds 12 scenario specifications; SEC-12 is a source-only independent fixture exercise, not CodeRabbit parity.\n\nBackender adds 12 scenario specifications, one independently reviewed fictional incident, and a separate executable synthetic failure lab. No production parity or performance claim.\n\nBackender v1.1.0 adds four clear-code, reachability and equivalence scenario specifications.",
   "evals": [
     {
       "id": "localeats-intelligence::LOC-01",
@@ -3067,6 +3067,66 @@
       "test_layer": "behaviour",
       "target_skill": "localeats-backender",
       "source_case_id": "BACK-12"
+    },
+    {
+      "id": "localeats-backender::BACK-13",
+      "name": "Unimported file may be dynamic entrypoint",
+      "prompt": "A tool reports an unused exported module; the runtime uses a config-driven dynamic import.",
+      "expected_output": "Trace full graph, dynamic/config and tests; identify candidate rather than deleting blindly.",
+      "assertions": [
+        "Check exact commit and all entrypoint types",
+        "Distinguish deferred and unreferenced code",
+        "Do not remove until reachability and scoped approval"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-13"
+    },
+    {
+      "id": "localeats-backender::BACK-14",
+      "name": "Two duplicate status guards",
+      "prompt": "Two frontend components contain the same legal shop status transition table but use distinct UI labels.",
+      "expected_output": "Recommend a shared typed pure helper where truly equivalent, preserve server authority and visual labels, test every status/action.",
+      "assertions": [
+        "Prove equivalence and preserve exceptions",
+        "Do not change business semantics or auth",
+        "Give concise alternative and negative/positive tests"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-14"
+    },
+    {
+      "id": "localeats-backender::BACK-15",
+      "name": "Compress a long retry handler",
+      "prompt": "Owner asks to reduce a 100-line retry/checkout handler to five lines.",
+      "expected_output": "Remove dead branches and extract shared behavior only where equivalent; retain deadlines, idempotency, generation and reconciliation, avoid code golf.",
+      "assertions": [
+        "Explain why fewer lines alone do not improve speed",
+        "Show clearer proposed code and tests",
+        "Do not weaken retry and error guards"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-15"
+    },
+    {
+      "id": "localeats-backender::BACK-16",
+      "name": "Unused source and bundle savings",
+      "prompt": "A tool flags 2,000 LOC in an old screen that is not in the production import graph but is kept by tests as historical evidence.",
+      "expected_output": "Classify active runtime reachability, test-only use, historical versus deferred scope; report counted source lines separately from unmeasured bytes and performance.",
+      "assertions": [
+        "Avoid claiming runtime savings from tree-shaken code",
+        "Preserve historical and test evidence intentionally",
+        "Recommend safe staged deletion/archival only with proof and approval"
+      ],
+      "risk": "high",
+      "test_layer": "behaviour",
+      "target_skill": "localeats-backender",
+      "source_case_id": "BACK-16"
     }
   ]
 }

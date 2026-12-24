@@ -22,3 +22,7 @@ Curated 24 December 2026. Reference methods only; do not copy code, arbitrary co
 - [OWASP API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10/): authorization, resource abuse and sensitive flows; use LocalEats Security Review for detailed source evidence.
 
 No third-party incident establishes that LocalEats is affected or that a specific architecture is required. Reuse only applicable patterns and verify the actual repository and deployment.
+
+## Clear, maintainable code
+- [TypeScript noUnusedLocals](https://www.typescriptlang.org/tsconfig/noUnusedLocals.html) and [ESLint no-unused-vars](https://eslint.org/docs/latest/rules/no-unused-vars): use diagnostics to find candidate symbols, not export/deferred-feature proof.
+- [Knip handling issues](https://knip.dev/guides/handling-issues): account for entrypoints, dynamic imports and configuration false positives before deleting code. Use existing tooling only or get approval for a new scanner; exact source and tests remain authoritative.

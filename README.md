@@ -1,6 +1,6 @@
 # LocalSkills
 
-**Collection revision: 1.0.0.** Ten LocalEats skills. Security Review and Backender have independent source-only fixture exercises; Backender includes an executable synthetic failure lab. Full scenario and production validation remain outstanding.
+**Collection revision: 1.1.0.** Ten LocalEats skills. Security Review and Backender have independent source-only fixture exercises; Backender includes an executable synthetic failure lab. Full scenario and production validation remain outstanding.
 
 A home for independent, reusable skills supporting the LocalEats ecosystem and future local ventures.
 
