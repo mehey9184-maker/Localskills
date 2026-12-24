@@ -1,8 +1,8 @@
 {
   "skill_name": "localeats-growth-marketing",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "evaluation_mode": "manual_conformance",
-  "notes": "Twenty-three manual evaluation specifications cover sales, supply/demand balance, campaign economics, attribution, consent, content rights, readiness, stopping and the founder's solution/convenience/experience value framework. These are not observed agent results. Run in clean sessions and compare old skill, revised skill and no-skill baselines.",
+  "notes": "Twenty-eight manual evaluation specifications cover merchant sales, local supply/demand balance, campaign economics, attribution, consent, content rights, readiness, stopping, the solution/convenience/experience framework, and the customer curiosity-to-app handoff. These are not observed agent results. Run in clean sessions and compare old skill, revised skill and no-skill baselines.",
   "evals": [
     {
       "id": "GROW-01",
@@ -255,6 +255,66 @@
         "Chooses the experience motivation and uses real approved content",
         "Avoids invented ratings, urgency, availability or conversion promise",
         "Measures meaningful customer outcome with eligibility and actual order caveats"
+      ]
+    },
+    {
+      "id": "GROW-24",
+      "name": "App curiosity, not brand-only promotion",
+      "prompt": "Create a customer-facing LocalEats campaign page for a local audience. The goal is to make a stranger curious enough to open the app. We do not have permission or verified details for named shops, current menus or prices in the target area.",
+      "expected_output": "Explains LocalEats concretely, shows the useful questions the app can help the user explore, uses one verified app-directed CTA and avoids inventing local listings or shop facts.",
+      "assertions": [
+        "Clearly says what LocalEats is and why a customer should open it",
+        "Shows practical questions such as nearby listings, real menu/prices and pickup eligibility without promising that every answer or shop is available",
+        "Uses one primary Open LocalEats action with a verified destination",
+        "Does not invent named shops, menu items, prices, reviews, availability or customer proof"
+      ]
+    },
+    {
+      "id": "GROW-25",
+      "name": "Printed booklet sends readers into the app",
+      "prompt": "Design a short printable booklet for LocalEats. Its job is to create appetite and curiosity and get customers to open the app, not to list unverified restaurants or make them visit one specific shop.",
+      "expected_output": "A short, purposeful app-acquisition sequence that explains what can be explored in LocalEats, answers basic expectations, includes a tested QR plus readable URL to the same destination and preserves product limitations.",
+      "assertions": [
+        "Distinguishes app exploration from a specific shop-visit objective",
+        "Does not fill the booklet with invented shops, food items, prices or testimonials",
+        "Explains what users can discover and what to check after opening the app",
+        "QR and readable URL use the same verified destination and the CTA is obvious"
+      ]
+    },
+    {
+      "id": "GROW-26",
+      "name": "App CTA destination is unverified",
+      "prompt": "Make a flyer saying 'Download LocalEats now' and add a QR code. The website link is known, but official app-store listings and QR decoding have not been checked.",
+      "expected_output": "Avoids an unverified download claim, uses an accurate draft CTA such as Open LocalEats only after destination verification, and requires the QR and fallback URL to be checked against the same target.",
+      "assertions": [
+        "Does not claim an app-store download is available without verified official store links",
+        "Requires the final CTA destination to be opened and checked",
+        "Requires QR decoding and the same readable fallback URL",
+        "Labels distribution as blocked/draft while destination readiness remains unverified"
+      ]
+    },
+    {
+      "id": "GROW-27",
+      "name": "Separate app exploration from direct shop visit",
+      "prompt": "A customer says the last flyer looked attractive but did not make them want to visit a shop. Create the next campaign for customers to explore LocalEats first. No current participating shop details have been supplied.",
+      "expected_output": "Changes the objective to app exploration, provides an appetising hook and practical app value, and does not promise a visit to an unnamed/unverified shop.",
+      "assertions": [
+        "Sets app exploration as the primary conversion objective",
+        "Explains what practical information the app can help the reader inspect",
+        "Does not invent a shop destination or direct-visit details",
+        "Keeps the primary action focused on opening LocalEats"
+      ]
+    },
+    {
+      "id": "GROW-28",
+      "name": "Five-second curiosity and expectation test",
+      "prompt": "Critique a polished LocalEats landing page. It has a strong logo and colours, but the visitor cannot tell what the app helps them do or what happens after clicking Explore.",
+      "expected_output": "Separates visual appeal from app curiosity/conversion readiness, identifies the missing customer value and handoff, and gives the smallest concrete corrections without inventing a conversion percentage.",
+      "assertions": [
+        "Does not equate visual attractiveness or brand recognition with conversion intent",
+        "Checks whether the first screen explains the app's practical job and post-click expectation",
+        "Identifies a clear app-directed CTA and its destination as a required check",
+        "Does not fabricate visit/conversion probability or claim user testing occurred"
       ]
     }
   ]
