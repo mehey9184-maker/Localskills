@@ -217,6 +217,21 @@ Do not blend these outcomes into a vague "support local" message or make an app-
 
 **After-click path:** map asset exposure → successful LocalEats entry → useful shop discovery → real menu/price inspection → pickup eligibility check → successful pickup only where enabled. Optimise the campaign to its actual objective. Do not call a QR scan, app open or menu view a visit to a restaurant, a first order or retained customer. If the app is not ready to receive the audience safely, fix or narrow the handoff before increasing reach.
 
+
+### 7D. LocalEats logo and identity asset check (24 December 2026)
+
+**Never invent, approximate or omit the LocalEats logo in a branded campaign asset.** This is a required brand-identity gate, not optional decoration.
+
+Before designing a LocalEats landing page, booklet, flyer, poster, QR sign, social post, menu or merchant-facing creative:
+
+1. Inspect the current authoritative LocalEats brand/logo source in the relevant application or merchant repository. Prefer the current shared `LocalEatsLogo` component or an approved logo asset from the active repository. Do not rely on an old screenshot, memory, a text-only wordmark, a generic food icon or a logo found on an unverified domain.
+2. Use the actual approved logo lockup or icon, preserve its aspect ratio, clear space, colours and legibility, and choose a documented light/dark variant that contrasts with its background. Do not redraw its symbol, replace it with a serving dome/plate/utensil/food emoji, change the wordmark typography, crop the mark, stretch it or add effects that alter recognition.
+3. Include the real logo in the actual customer-facing output, not only in a hidden website header that disappears in print. For a multi-page printed asset, place it purposefully on the cover and/or closing page at a useful readable size. For a website, ensure the logo appears in the live header and remains legible on mobile. Repetition should be intentional, not clutter.
+4. Verify the asset visually against the authoritative source at the rendered size and on every relevant background. Check that the wordmark does not disappear in dark mode, print conversion, image export or responsive layout.
+5. If the official asset cannot be accessed or its authority is unclear, stop short of claiming brand-complete/publish-ready. Use a clearly marked temporary placeholder only in an internal draft, state the missing asset, and ask for the approved source before publication. Never create a plausible substitute and pass it off as the LocalEats logo.
+
+**Acceptance check:** a reviewer can identify the official LocalEats symbol and wordmark in the rendered asset, confirm that they match the current repository's approved source, and still read them at normal screen/print size. A generic icon plus the text "LocalEats" does not pass.
+
 ## 8. Offers, referrals and promotions
 
 Do not invent or approve discounts, rewards, free trials, vouchers, referral credits, merchant subsidies or guarantees. Route the commercial design and unit economics to Product Strategy and require explicit owner approval before commitment.
