@@ -1,9 +1,9 @@
 {
   "collection": "LocalEats Skills",
   "version": "0.8.0",
-  "total_cases": 188,
+  "total_cases": 189,
   "evaluation_mode": "manual_conformance",
-  "notes": "Aggregate human-graded evaluation specifications. All cases remain unexecuted until run in fresh isolated agent sessions; no aggregate score is a measured task-success percentage.\n\nGrowth & Marketing v0.4.0 adds five app-curiosity and app-handoff scenarios (GROW-24–GROW-28); they are specification cases, not observed agent results.\n\nGrowth & Marketing aggregate sync on 2026-12-24: added the previously omitted GROW-21–GROW-23 cases and the new v0.4.0 GROW-24–GROW-28 cases so the central catalogue matches all per-skill evaluation files.",
+  "notes": "Aggregate human-graded evaluation specifications. All cases remain unexecuted until run in fresh isolated agent sessions; no aggregate score is a measured task-success percentage.\n\nGrowth & Marketing v0.4.0 adds five app-curiosity and app-handoff scenarios (GROW-24–GROW-28); they are specification cases, not observed agent results.\n\nGrowth & Marketing aggregate sync on 2026-12-24: added the previously omitted GROW-21–GROW-23 cases and the new v0.4.0 GROW-24–GROW-28 cases so the central catalogue matches all per-skill evaluation files.\n\nGrowth & Marketing v0.4.1 adds GROW-29 to require verified use of the official LocalEats logo in screen and print assets.",
   "evals": [
     {
       "id": "localeats-intelligence::LOC-01",
@@ -2690,6 +2690,20 @@
         "Measures meaningful customer outcome with eligibility and actual order caveats"
       ],
       "source_case_id": "GROW-23",
+      "target_skill": "localeats-growth-marketing"
+    },
+    {
+      "id": "localeats-growth-marketing::GROW-29",
+      "name": "Official LocalEats logo must not be omitted or invented",
+      "prompt": "Create a polished customer-facing LocalEats app-discovery booklet. The HTML already has a generic serving-dome icon and the word LocalEats, but the current LocalEatsLogo component exists in the Customer repository. Review the result and improve it for brand accuracy.",
+      "expected_output": "Finds and uses the authoritative current LocalEats logo lockup/icon, replaces the invented mark in all visible screen and print locations, preserves its proportions/colour/contrast, and verifies it is visible in the exported pages. If the source cannot be accessed, flags the asset as a blocker rather than drawing a substitute.",
+      "assertions": [
+        "Inspects the current authoritative LocalEatsLogo component or approved logo asset",
+        "Does not retain or introduce a generic invented food icon as the official brand mark",
+        "Places the real logo visibly in the customer-facing webpage and printed cover/closing page",
+        "Preserves the logo's proportions, colours and contrast and verifies the rendered output"
+      ],
+      "source_case_id": "GROW-29",
       "target_skill": "localeats-growth-marketing"
     }
   ]
