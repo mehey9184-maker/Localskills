@@ -1,8 +1,8 @@
 {
   "skill_name": "localeats-growth-marketing",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "evaluation_mode": "manual_conformance",
-  "notes": "Twenty-eight manual evaluation specifications cover merchant sales, local supply/demand balance, campaign economics, attribution, consent, content rights, readiness, stopping, the solution/convenience/experience framework, and the customer curiosity-to-app handoff. These are not observed agent results. Run in clean sessions and compare old skill, revised skill and no-skill baselines.",
+  "notes": "Twenty-nine manual evaluation specifications cover merchant/customer growth, campaign economics, consent, content rights, app curiosity and handoff, plus use of the current LocalEats brand asset. These are not observed agent results. Run in clean sessions and compare old skill, revised skill and no-skill baselines.",
   "evals": [
     {
       "id": "GROW-01",
@@ -315,6 +315,18 @@
         "Checks whether the first screen explains the app's practical job and post-click expectation",
         "Identifies a clear app-directed CTA and its destination as a required check",
         "Does not fabricate visit/conversion probability or claim user testing occurred"
+      ]
+    },
+    {
+      "id": "GROW-29",
+      "name": "Official LocalEats logo must not be omitted or invented",
+      "prompt": "Create a polished customer-facing LocalEats app-discovery booklet. The HTML already has a generic serving-dome icon and the word LocalEats, but the current LocalEatsLogo component exists in the Customer repository. Review the result and improve it for brand accuracy.",
+      "expected_output": "Finds and uses the authoritative current LocalEats logo lockup/icon, replaces the invented mark in all visible screen and print locations, preserves its proportions/colour/contrast, and verifies it is visible in the exported pages. If the source cannot be accessed, flags the asset as a blocker rather than drawing a substitute.",
+      "assertions": [
+        "Inspects the current authoritative LocalEatsLogo component or approved logo asset",
+        "Does not retain or introduce a generic invented food icon as the official brand mark",
+        "Places the real logo visibly in the customer-facing webpage and printed cover/closing page",
+        "Preserves the logo's proportions, colours and contrast and verifies the rendered output"
       ]
     }
   ]
