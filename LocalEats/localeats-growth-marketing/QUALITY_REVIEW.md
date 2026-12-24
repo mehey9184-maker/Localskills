@@ -1,8 +1,14 @@
 # Growth & Marketing — Critical Quality Review
 
-**Version:** 0.4.0  
+**Version:** 0.4.1  
 **Review date:** 2026-12-24  
 **Status:** Targeted specification revision; runtime performance not certified
+
+## v0.4.1 correction — official brand asset verification
+
+A subsequent adversarial review found a serious omission in the v0.4.0 deliverable: it used an invented serving-dome mark and text wordmark instead of the approved LocalEats logo component. The current Customer repository exposes the authoritative `LocalEatsLogo` SVG component; the review asset failed to use it, including in the printable cover/closing treatment. Section 7D now makes actual logo inspection, preservation, visible screen/print placement and rendered-size verification mandatory. A generic symbol plus the word LocalEats is explicitly a failure.
+
+The per-skill and aggregate evaluation catalogues add **GROW-29**, which tests this exact failure. This is a specification correction, not proof that the model will always comply.
 
 ## v0.4.0 correction — customer curiosity and app handoff
 
@@ -41,7 +47,7 @@ The previous **78/100** provisional specification assessment applied to the prio
 
 ## Current evaluation suite
 
-The manual conformance suite now contains **28 scenarios** (GROW-01 through GROW-28). Five new scenarios cover app curiosity, app-directed booklet design, CTA/QR destination verification, separation of app exploration from direct shop visits, and the five-second expectation test.
+The manual conformance suite now contains **29 scenarios** (GROW-01 through GROW-28). Six new scenarios cover app curiosity, app-directed booklet design, CTA/QR destination verification, separation of app exploration from direct shop visits, the five-second expectation test, and mandatory use of the approved LocalEats logo.
 
 These are evaluation specifications only. They are not measured skill success rates.
 
