@@ -17,6 +17,7 @@ jobs:
         run: |
           python3 LocalEats/scripts/validate_collection.py
           python3 LocalEats/scripts/test_validate_collection.py
+          python3 LocalEats/evals/improvement/test_benchmark.py
       - name: Check specialist contracts
         run: |
           python3 LocalEats/localeats-intelligence/scripts/validate_skill.py
