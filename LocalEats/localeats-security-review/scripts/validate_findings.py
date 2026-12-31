@@ -10,6 +10,15 @@ REQUIRED = ("id", "title", "repository", "commit", "location", "severity", "stat
             "source", "trace", "sink_or_decision", "missing_defense", "reachability",
             "assumptions", "impact", "recommendation", "evidence", "positive_control")
 
+def nonblank_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def text_list(value, minimum):
+    return (isinstance(value, list) and len(value) >= minimum
+            and all(nonblank_text(entry) for entry in value))
+
+
 def validate(report):
     if not isinstance(report, dict) or not isinstance(report.get("findings"), list):
         raise ValueError("Report must contain a findings array")
@@ -17,7 +26,9 @@ def validate(report):
     for n, item in enumerate(report["findings"], 1):
         if not isinstance(item, dict):
             raise ValueError(f"Finding {n} is not an object")
-        absent = [key for key in REQUIRED if key not in item or item[key] in ("", None, [], {})]
+        absent = [key for key in REQUIRED if key not in item]
+        absent += [key for key in REQUIRED if key in item and key not in ("trace", "evidence")
+                   and not nonblank_text(item[key])]
         if absent:
             raise ValueError(f"Finding {n} lacks: {', '.join(absent)}")
         if item["id"] in ids:
@@ -25,15 +36,15 @@ def validate(report):
         ids.add(item["id"])
         if item["severity"] not in SEVERITIES or item["status"] not in STATUSES:
             raise ValueError(f"Finding {item['id']}: invalid severity/status")
-        if not isinstance(item["trace"], list) or len(item["trace"]) < 2:
-            raise ValueError(f"Finding {item['id']}: trace needs at least two ordered steps")
-        if not isinstance(item["evidence"], list) or not item["evidence"]:
-            raise ValueError(f"Finding {item['id']}: evidence must be a nonempty list")
+        if not text_list(item["trace"], 2):
+            raise ValueError(f"Finding {item['id']}: trace needs at least two nonblank text steps")
+        if not text_list(item["evidence"], 1):
+            raise ValueError(f"Finding {item['id']}: evidence must be a nonempty list of nonblank text")
         if item["status"] == "repair-verified":
             for field in ("before_result", "after_result", "regression_result"):
-                if not item.get(field):
+                if not nonblank_text(item.get(field)):
                     raise ValueError(f"Finding {item['id']}: repair verification lacks {field}")
-        if item["status"] == "dismissed" and not item.get("dismissal_reason"):
+        if item["status"] == "dismissed" and not nonblank_text(item.get("dismissal_reason")):
             raise ValueError(f"Finding {item['id']}: dismissal lacks dismissal_reason")
     return len(ids)
 

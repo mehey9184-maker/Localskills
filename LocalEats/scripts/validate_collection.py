@@ -56,34 +56,75 @@ def parse_frontmatter(path: Path) -> tuple[str, str, str]:
     return name_match.group(1), description, content
 
 
-def validate_eval(path: Path, expected_name: str, minimum: int = 3) -> int:
+def nonblank_text(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def read_eval_cases(path: Path, expected_name: str, minimum: int = 3,
+                    name_key: str = "skill_name") -> list[dict]:
     if not path.is_file():
         fail(f"missing eval file: {path}")
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+    except (OSError, ValueError) as exc:
         fail(f"{path}: invalid JSON: {exc}")
-    if data.get("skill_name") != expected_name:
-        fail(f"{path}: skill_name must be {expected_name}")
+    if not isinstance(data, dict) or data.get(name_key) != expected_name:
+        fail(f"{path}: {name_key} must be {expected_name}")
     cases = data.get("evals")
     if not isinstance(cases, list) or len(cases) < minimum:
         fail(f"{path}: expected at least {minimum} evaluation cases")
     ids: set[str] = set()
     for case in cases:
-        for key in ("id", "name", "prompt", "expected_output", "assertions"):
-            if key not in case:
-                fail(f"{path}: case is missing {key}")
-        cid = str(case["id"])
+        if not isinstance(case, dict):
+            fail(f"{path}: case must be an object")
+        for key in ("id", "name", "prompt", "expected_output"):
+            if not nonblank_text(case.get(key)):
+                fail(f"{path}: case needs nonblank text {key}")
+        cid = case["id"]
         if cid in ids:
             fail(f"{path}: duplicate case id {cid}")
         ids.add(cid)
-        if not isinstance(case["assertions"], list) or len(case["assertions"]) < 2:
-            fail(f"{path}: case {cid} needs at least two assertions")
-    return len(cases)
+        assertions = case.get("assertions")
+        if (not isinstance(assertions, list) or len(assertions) < 2
+                or not all(nonblank_text(a) for a in assertions)
+                or len({a.strip() for a in assertions}) != len(assertions)):
+            fail(f"{path}: case {cid} needs at least two distinct nonblank text assertions")
+    return cases
+
+
+def validate_eval(path: Path, expected_name: str, minimum: int = 3) -> int:
+    return len(read_eval_cases(path, expected_name, minimum))
+
+
+def validate_aggregate(aggregate: object, source_cases: dict[str, list[dict]]) -> None:
+    expected = {f"{skill}::{case['id']}": (skill, case)
+                for skill, cases in source_cases.items() for case in cases}
+    if not isinstance(aggregate, dict) or not isinstance(aggregate.get("evals"), list):
+        fail("aggregate eval catalogue must contain an evals array")
+    entries = aggregate["evals"]
+    if type(aggregate.get("total_cases")) is not int or aggregate["total_cases"] != len(entries):
+        fail("aggregate eval total_cases does not match the case count")
+    seen = set()
+    for case in entries:
+        if not isinstance(case, dict) or not nonblank_text(case.get("id")):
+            fail("aggregate case needs a text ID")
+        cid = case["id"]
+        if cid in seen or cid not in expected:
+            fail(f"aggregate duplicate or unknown case {cid}")
+        seen.add(cid)
+        skill, source = expected[cid]
+        if case.get("target_skill") != skill or case.get("source_case_id") != source["id"]:
+            fail(f"aggregate {cid}: incorrect source identity")
+        for field in ("name", "prompt", "expected_output", "assertions"):
+            if case.get(field) != source[field]:
+                fail(f"aggregate {cid}: differs from source {field}")
+    if seen != set(expected):
+        fail(f"aggregate missing cases: {sorted(set(expected) - seen)}")
 
 
 def main() -> None:
     total_cases = 0
+    source_cases = {}
     print("LocalEats skills collection validation")
     for dirname in SKILL_DIRS:
         folder = ROOT / dirname
@@ -93,7 +134,8 @@ def main() -> None:
         name, description, content = parse_frontmatter(skill_path)
         if name != dirname:
             fail(f"{skill_path}: frontmatter name {name!r} does not match directory {dirname!r}")
-        eval_count = validate_eval(folder / "evals" / "evals.json", name)
+        source_cases[name] = read_eval_cases(folder / "evals" / "evals.json", name)
+        eval_count = len(source_cases[name])
         total_cases += eval_count
         # Validate same-folder references for the master skill.
         if dirname == "localeats-intelligence":
@@ -117,14 +159,15 @@ def main() -> None:
         aggregate = json.loads(aggregate_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         fail(f"aggregate eval catalogue invalid: {exc}")
-    if aggregate.get("total_cases") != len(aggregate.get("evals", [])):
-        fail("aggregate eval total_cases does not match the case count")
-    if len(aggregate.get("evals", [])) != total_cases:
-        fail("aggregate eval catalogue does not include every per-skill case")
-    aggregate_ids = [str(case.get("id", "")) for case in aggregate.get("evals", [])]
-    if len(aggregate_ids) != len(set(aggregate_ids)):
-        fail("aggregate eval catalogue has duplicate namespaced IDs")
+    validate_aggregate(aggregate, source_cases)
     print(f"PASS aggregate evaluation catalogue: {total_cases} uniquely identified cases")
+    document_folder = ROOT.parent / "ProfessionalDocuments" / "professional-document-studio"
+    doc_name, _, doc_content = parse_frontmatter(document_folder / "SKILL.md")
+    if doc_name != document_folder.name:
+        fail("Professional Document Studio skill name does not match directory")
+    doc_cases = read_eval_cases(document_folder / "evals" / "evals.json", doc_name, name_key="skill")
+    print(f"PASS {doc_name:34} lines={len(doc_content.splitlines()):3} evals={len(doc_cases)}")
+    print(f"PASS: 11 skills, {total_cases + len(doc_cases)} case specifications")
     print("PASS: all skill metadata, size limits, references and evaluation assets are structurally valid")
     print("LIMITATION: structural validation does not execute an agent or measure task success")
 

@@ -25,5 +25,22 @@ class EvidenceValidation(unittest.TestCase):
         x=case(); x["status"]="dismissed"
         with self.assertRaisesRegex(ValueError,"dismissal_reason"): validate({"findings":[x]})
 
+    def test_invalid_evidence_types(self):
+        for field, value in [
+            ("id", []), ("id", 7), ("title", True), ("location", " "),
+            ("severity", {}), ("status", []), ("trace", ["entry", None]),
+            ("trace", ["entry", 1]), ("evidence", [False]),
+            ("positive_control", {"unverified": "yes"}), ("assumptions", 1),
+        ]:
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                validate({"findings": [{**case(), field: value}]})
+
+    def test_status_proof_must_be_text(self):
+        x = {**case(), "status": "repair-verified", "before_result": True,
+             "after_result": "new passes", "regression_result": "passed"}
+        with self.assertRaises(ValueError): validate({"findings": [x]})
+        x = {**case(), "status": "dismissed", "dismissal_reason": " "}
+        with self.assertRaises(ValueError): validate({"findings": [x]})
+
 if __name__ == "__main__":
     unittest.main()

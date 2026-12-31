@@ -1,0 +1,25 @@
+name: Skills validation
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check collection and catalogue
+        run: |
+          python3 LocalEats/scripts/validate_collection.py
+          python3 LocalEats/scripts/test_validate_collection.py
+      - name: Check specialist contracts
+        run: |
+          python3 LocalEats/localeats-intelligence/scripts/validate_skill.py
+          python3 LocalEats/localeats-ux-review/scripts/validate_skill.py
+          python3 LocalEats/localeats-security-review/scripts/test_validate_findings.py
+          python3 LocalEats/localeats-backender/scripts/order_failure_lab.py
